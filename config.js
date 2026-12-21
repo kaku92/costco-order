@@ -5,6 +5,11 @@ window.SHOP_CONFIG = {
   orderDeadline: "",                   // 收單截止，例如 "12/25(五) 晚上10點"，留空不顯示
   lineId: "",                          // 你的 LINE ID（留空就不顯示）
 
+  // Supabase（填了就改成線上收單；留空則用 LINE 傳訂單）
+  // 只能填 Project URL 和 anon / publishable key，絕對不要填 service_role / secret key
+  supabaseUrl: "",
+  supabaseKey: "",
+
   // 代購費（兩種可同時用，不收就填 0）
   feePerItem: 0,       // 每件加收多少元，例如 10
   feePercent: 0,       // 依商品金額加收幾 %，例如 5

@@ -81,6 +81,14 @@
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  window.Shop = { C, D, byId, money, calc, orderText, parseOrders, itemLabel, store, esc,
+  let _db = null;
+  function db() {
+    if (_db) return _db;
+    if (!C.supabaseUrl || !C.supabaseKey || !window.supabase) return null;
+    _db = window.supabase.createClient(C.supabaseUrl, C.supabaseKey);
+    return _db;
+  }
+
+  window.Shop = { C, D, byId, db, money, calc, orderText, parseOrders, itemLabel, store, esc,
     storeKey: "costco_" + C.period.replace(/\D/g, "") };
 })();

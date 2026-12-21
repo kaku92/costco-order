@@ -15,3 +15,9 @@
 ## 用 GitHub Pages 公開
 Repo → Settings → Pages → Source 選 `Deploy from a branch`，Branch 選 `main` / `(root)` → Save。
 約一分鐘後網址是 `https://<帳號>.github.io/<repo名稱>/`，團主頁是後面加 `admin.html`。
+
+## 線上收單（Supabase）
+1. 在 Supabase 建專案，SQL Editor 執行 `supabase.sql`（先把裡面的 `你的Email` 換成團主帳號）
+2. Authentication → Users 建立團主帳號；關閉 Allow new users to sign up
+3. 把 Project URL 和 anon/publishable key 填進 `config.js`（不要填 service_role / secret key）
+沒填的話網站會自動用「LINE 傳訂單文字」的方式。
