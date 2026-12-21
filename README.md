@@ -11,7 +11,7 @@
 - `img/`：每個商品從 DM 裁下的圖，檔名是 ITEM 編號
 
 ## 每期換 DM
-1. 修改 `items.txt`（一行一個商品：`品牌|品名|規格|ITEM|原價|折扣|特價`，`@` 開頭是分區）
+1. 修改 `items.txt`（一行一個商品：`品牌|品名|規格|ITEM|原價|折扣|特價`，`@` 開頭是分區；規格後可加 `;opt=A,B` 選項、`;kg` 秤重、`;limit=1` DM 標示限購）
 2. 執行 `python3 build_data.py items.txt items.js`
 3. 改 `config.js` 的 `period`
 4. 上傳到 GitHub，GitHub Pages 會自動更新

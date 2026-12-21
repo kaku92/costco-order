@@ -181,7 +181,7 @@ function render(){
         `<div class="spec">ITEM ${esc(a.it.id)}${a.it.spec?"・"+esc(a.it.spec):""}</div>`+
         `<div class="bq"><span class="qn">× ${a.qty}</span><span>${a.it.price?money(a.it.price)+" ／ 小計 "+money(a.it.price*a.qty):"價格依現場"}</span></div>`+
         `<div class="spec">訂購：${esc(a.who.join("、"))}</div>`+
-        (a.qty>1?`<div class="warn">共 ${a.qty} 件：每張會員卡限購 1 件優惠價</div>`:"")+
+        (a.it.limit&&a.qty>a.it.limit?`<div class="warn">DM 標示每卡限購 ${a.it.limit} 件，這裡共 ${a.qty} 件</div>`:"")+
         (partial?`<div class="more">已買 ${bought} 件，還差 ${a.qty-bought} 件（後來有人加訂）</div>`:"")+
         `<label class="pay got"><input type="checkbox" data-got="${esc(gk)}" data-qty="${a.qty}"${done?" checked":""}>${partial?"剩下的也買到了":"已買到"}</label>`+
         `</div></div>`;

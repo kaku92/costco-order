@@ -96,7 +96,7 @@ function card(it){
   let h=`<div class="card${itemQty(it)?" has":""}" data-card="${it.id}">`+
     `<img class="pic" src="img/${esc(it.id)}.jpg" loading="lazy" alt="${esc(it.name)}" data-zoom="img/${esc(it.id)}.jpg">`+
     `<div class="row"><span class="brand">${esc(it.brand)}</span><span class="itemno">ITEM ${esc(it.id)}</span></div>`+
-    `<div class="name">${esc(it.name)}</div>`+(it.spec?`<div class="spec">${esc(it.spec)}</div>`:"");
+    `<div class="name">${esc(it.name)}${it.limit?` <span class="tag" style="background:#fdecec;color:#a11">每卡限購${it.limit}件</span>`:""}</div>`+(it.spec?`<div class="spec">${esc(it.spec)}</div>`:"");
   if(it.opts.length){
     h+=`<div>${pr}</div>`;
     it.opts.forEach((o,i)=>{h+=`<div class="optrow"><span class="ol">${esc(o)}</span>${stepper(it.id,i)}</div>`});

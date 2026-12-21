@@ -20,7 +20,8 @@ window.DM_ITEMS = {
 "disc": 60,
 "price": 239,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "136767",
 "sec": 0,
@@ -31,7 +32,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 379,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "153973",
 "sec": 0,
@@ -42,7 +44,8 @@ window.DM_ITEMS = {
 "disc": 0,
 "price": 1079,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "1133619",
 "sec": 0,
@@ -53,7 +56,8 @@ window.DM_ITEMS = {
 "disc": 80,
 "price": 319,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "130250",
 "sec": 0,
@@ -64,7 +68,8 @@ window.DM_ITEMS = {
 "disc": 760,
 "price": 2239,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "350086",
 "sec": 0,
@@ -75,7 +80,8 @@ window.DM_ITEMS = {
 "disc": 110,
 "price": 419,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "227109",
 "sec": 0,
@@ -86,7 +92,8 @@ window.DM_ITEMS = {
 "disc": 144,
 "price": 555,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "126386",
 "sec": 0,
@@ -97,7 +104,8 @@ window.DM_ITEMS = {
 "disc": 116,
 "price": 349,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "121647",
 "sec": 0,
@@ -108,7 +116,8 @@ window.DM_ITEMS = {
 "disc": 130,
 "price": 485,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "137177",
 "sec": 1,
@@ -119,7 +128,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 329,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "132775",
 "sec": 1,
@@ -130,7 +140,8 @@ window.DM_ITEMS = {
 "disc": 170,
 "price": 599,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "1539240",
 "sec": 1,
@@ -141,7 +152,8 @@ window.DM_ITEMS = {
 "disc": 400,
 "price": 1299,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "1303463",
 "sec": 1,
@@ -152,7 +164,8 @@ window.DM_ITEMS = {
 "disc": 240,
 "price": 859,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "213346",
 "sec": 1,
@@ -163,7 +176,8 @@ window.DM_ITEMS = {
 "disc": 90,
 "price": 329,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "283928",
 "sec": 1,
@@ -174,7 +188,8 @@ window.DM_ITEMS = {
 "disc": 104,
 "price": 415,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "488431",
 "sec": 1,
@@ -185,7 +200,8 @@ window.DM_ITEMS = {
 "disc": 64,
 "price": 255,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "259339",
 "sec": 1,
@@ -196,7 +212,8 @@ window.DM_ITEMS = {
 "disc": 140,
 "price": 549,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "153537",
 "sec": 1,
@@ -207,7 +224,8 @@ window.DM_ITEMS = {
 "disc": 5000,
 "price": 19989,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "162420",
 "sec": 1,
@@ -218,7 +236,8 @@ window.DM_ITEMS = {
 "disc": 2400,
 "price": 9399,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "161802",
 "sec": 1,
@@ -229,7 +248,8 @@ window.DM_ITEMS = {
 "disc": 8540,
 "price": 34159,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "158215",
 "sec": 1,
@@ -243,7 +263,8 @@ window.DM_ITEMS = {
 "白色",
 "黑色"
 ],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "163031",
 "sec": 1,
@@ -254,7 +275,8 @@ window.DM_ITEMS = {
 "disc": 1090,
 "price": 4269,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "146253",
 "sec": 1,
@@ -265,7 +287,8 @@ window.DM_ITEMS = {
 "disc": 3400,
 "price": 12999,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "154926",
 "sec": 1,
@@ -276,7 +299,8 @@ window.DM_ITEMS = {
 "disc": 3000,
 "price": 9699,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "136446",
 "sec": 1,
@@ -287,7 +311,8 @@ window.DM_ITEMS = {
 "disc": 500,
 "price": 1739,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "153312",
 "sec": 1,
@@ -298,7 +323,8 @@ window.DM_ITEMS = {
 "disc": 1400,
 "price": 5499,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "176230",
 "sec": 1,
@@ -309,7 +335,8 @@ window.DM_ITEMS = {
 "disc": 250,
 "price": 989,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "121855",
 "sec": 1,
@@ -323,7 +350,8 @@ window.DM_ITEMS = {
 "白光",
 "黃光"
 ],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "1796171",
 "sec": 1,
@@ -334,7 +362,8 @@ window.DM_ITEMS = {
 "disc": 116,
 "price": 369,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "150267",
 "sec": 1,
@@ -345,7 +374,8 @@ window.DM_ITEMS = {
 "disc": 620,
 "price": 2379,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "246569",
 "sec": 1,
@@ -361,7 +391,8 @@ window.DM_ITEMS = {
 "L 156片",
 "XL 124片"
 ],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "246573",
 "sec": 1,
@@ -377,7 +408,8 @@ window.DM_ITEMS = {
 "XXL 93片",
 "3XL 93片"
 ],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "224757",
 "sec": 1,
@@ -388,7 +420,8 @@ window.DM_ITEMS = {
 "disc": 160,
 "price": 629,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "213492",
 "sec": 1,
@@ -399,7 +432,8 @@ window.DM_ITEMS = {
 "disc": 80,
 "price": 319,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "189590",
 "sec": 1,
@@ -410,7 +444,8 @@ window.DM_ITEMS = {
 "disc": 110,
 "price": 429,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "14384",
 "sec": 1,
@@ -421,7 +456,8 @@ window.DM_ITEMS = {
 "disc": 110,
 "price": 429,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "86456",
 "sec": 1,
@@ -432,7 +468,8 @@ window.DM_ITEMS = {
 "disc": 60,
 "price": 239,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "98701",
 "sec": 1,
@@ -443,7 +480,8 @@ window.DM_ITEMS = {
 "disc": 80,
 "price": 319,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "109399",
 "sec": 1,
@@ -454,7 +492,8 @@ window.DM_ITEMS = {
 "disc": 150,
 "price": 599,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "85984",
 "sec": 1,
@@ -465,7 +504,8 @@ window.DM_ITEMS = {
 "disc": 120,
 "price": 439,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "92472",
 "sec": 1,
@@ -476,7 +516,8 @@ window.DM_ITEMS = {
 "disc": 140,
 "price": 529,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "223023",
 "sec": 1,
@@ -487,7 +528,8 @@ window.DM_ITEMS = {
 "disc": 94,
 "price": 345,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "144760",
 "sec": 1,
@@ -498,7 +540,8 @@ window.DM_ITEMS = {
 "disc": 70,
 "price": 259,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "117409",
 "sec": 1,
@@ -509,7 +552,8 @@ window.DM_ITEMS = {
 "disc": 64,
 "price": 245,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "215324",
 "sec": 1,
@@ -520,7 +564,8 @@ window.DM_ITEMS = {
 "disc": 54,
 "price": 205,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "97494",
 "sec": 1,
@@ -531,7 +576,8 @@ window.DM_ITEMS = {
 "disc": 90,
 "price": 299,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "133053",
 "sec": 1,
@@ -542,7 +588,8 @@ window.DM_ITEMS = {
 "disc": 90,
 "price": 349,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "160701",
 "sec": 1,
@@ -553,7 +600,8 @@ window.DM_ITEMS = {
 "disc": 70,
 "price": 289,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "141024",
 "sec": 1,
@@ -564,7 +612,8 @@ window.DM_ITEMS = {
 "disc": 130,
 "price": 519,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "289755",
 "sec": 1,
@@ -578,7 +627,8 @@ window.DM_ITEMS = {
 "香蕉",
 "草莓"
 ],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "125506",
 "sec": 1,
@@ -589,7 +639,8 @@ window.DM_ITEMS = {
 "disc": 110,
 "price": 429,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "177996",
 "sec": 1,
@@ -600,7 +651,8 @@ window.DM_ITEMS = {
 "disc": 60,
 "price": 199,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "64012",
 "sec": 1,
@@ -611,7 +663,8 @@ window.DM_ITEMS = {
 "disc": 80,
 "price": 309,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "145735",
 "sec": 1,
@@ -622,7 +675,8 @@ window.DM_ITEMS = {
 "disc": 80,
 "price": 319,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "138070",
 "sec": 1,
@@ -633,7 +687,8 @@ window.DM_ITEMS = {
 "disc": 60,
 "price": 239,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "605187",
 "sec": 1,
@@ -644,7 +699,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 399,
 "opts": [],
-"kg": true
+"kg": true,
+"limit": 0
 },{
 "id": "149913",
 "sec": 1,
@@ -655,7 +711,8 @@ window.DM_ITEMS = {
 "disc": 120,
 "price": 479,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "110478",
 "sec": 1,
@@ -666,7 +723,8 @@ window.DM_ITEMS = {
 "disc": 45,
 "price": 170,
 "opts": [],
-"kg": true
+"kg": true,
+"limit": 0
 },{
 "id": "127226",
 "sec": 1,
@@ -677,7 +735,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 399,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "126946",
 "sec": 1,
@@ -688,7 +747,8 @@ window.DM_ITEMS = {
 "disc": 800,
 "price": 2999,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "363985",
 "sec": 1,
@@ -699,7 +759,8 @@ window.DM_ITEMS = {
 "disc": 280,
 "price": 1105,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "145931",
 "sec": 1,
@@ -710,7 +771,8 @@ window.DM_ITEMS = {
 "disc": 170,
 "price": 675,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "145212",
 "sec": 1,
@@ -721,7 +783,8 @@ window.DM_ITEMS = {
 "disc": 260,
 "price": 1039,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "86999",
 "sec": 1,
@@ -732,7 +795,8 @@ window.DM_ITEMS = {
 "disc": 200,
 "price": 749,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "147910",
 "sec": 1,
@@ -743,7 +807,8 @@ window.DM_ITEMS = {
 "disc": 200,
 "price": 759,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "132083",
 "sec": 2,
@@ -754,7 +819,8 @@ window.DM_ITEMS = {
 "disc": 120,
 "price": 549,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "207970",
 "sec": 2,
@@ -769,7 +835,8 @@ window.DM_ITEMS = {
 "L 56片",
 "XL 48片"
 ],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "312200",
 "sec": 2,
@@ -780,7 +847,8 @@ window.DM_ITEMS = {
 "disc": 290,
 "price": 1149,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "1128769",
 "sec": 2,
@@ -791,7 +859,8 @@ window.DM_ITEMS = {
 "disc": 150,
 "price": 589,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "142037",
 "sec": 2,
@@ -802,7 +871,8 @@ window.DM_ITEMS = {
 "disc": 320,
 "price": 1279,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "155871",
 "sec": 2,
@@ -813,7 +883,8 @@ window.DM_ITEMS = {
 "disc": 600,
 "price": 2399,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "119744",
 "sec": 2,
@@ -824,7 +895,8 @@ window.DM_ITEMS = {
 "disc": 440,
 "price": 1759,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "136117",
 "sec": 2,
@@ -835,7 +907,8 @@ window.DM_ITEMS = {
 "disc": 650,
 "price": 2549,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "136119",
 "sec": 2,
@@ -846,7 +919,8 @@ window.DM_ITEMS = {
 "disc": 700,
 "price": 2699,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "136128",
 "sec": 2,
@@ -857,7 +931,8 @@ window.DM_ITEMS = {
 "disc": 800,
 "price": 2999,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "1659227",
 "sec": 2,
@@ -868,7 +943,8 @@ window.DM_ITEMS = {
 "disc": 12000,
 "price": 47999,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "141382",
 "sec": 2,
@@ -879,7 +955,8 @@ window.DM_ITEMS = {
 "disc": 270,
 "price": 929,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "149562",
 "sec": 3,
@@ -890,7 +967,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 389,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "1121126",
 "sec": 3,
@@ -901,7 +979,8 @@ window.DM_ITEMS = {
 "disc": 80,
 "price": 319,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "124357",
 "sec": 3,
@@ -912,7 +991,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 389,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "130795",
 "sec": 3,
@@ -923,7 +1003,8 @@ window.DM_ITEMS = {
 "disc": 320,
 "price": 1279,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "94941",
 "sec": 3,
@@ -934,7 +1015,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 369,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "108612",
 "sec": 3,
@@ -945,7 +1027,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 359,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "79262",
 "sec": 3,
@@ -956,7 +1039,8 @@ window.DM_ITEMS = {
 "disc": 60,
 "price": 229,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "116289",
 "sec": 3,
@@ -967,7 +1051,8 @@ window.DM_ITEMS = {
 "disc": 104,
 "price": 415,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "160097",
 "sec": 3,
@@ -978,7 +1063,8 @@ window.DM_ITEMS = {
 "disc": 180,
 "price": 719,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "106150",
 "sec": 3,
@@ -989,7 +1075,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 359,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "134970",
 "sec": 3,
@@ -1000,7 +1087,8 @@ window.DM_ITEMS = {
 "disc": 550,
 "price": 1449,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "154332",
 "sec": 3,
@@ -1011,7 +1099,8 @@ window.DM_ITEMS = {
 "disc": 360,
 "price": 1439,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "121126",
 "sec": 4,
@@ -1022,7 +1111,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 389,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "131230",
 "sec": 4,
@@ -1033,7 +1123,8 @@ window.DM_ITEMS = {
 "disc": 140,
 "price": 559,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "1142408",
 "sec": 4,
@@ -1044,7 +1135,8 @@ window.DM_ITEMS = {
 "disc": 314,
 "price": 1185,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "163622",
 "sec": 4,
@@ -1055,7 +1147,8 @@ window.DM_ITEMS = {
 "disc": 180,
 "price": 719,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "166329",
 "sec": 4,
@@ -1066,7 +1159,8 @@ window.DM_ITEMS = {
 "disc": 120,
 "price": 479,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "54315",
 "sec": 4,
@@ -1077,7 +1171,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 379,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "85911",
 "sec": 4,
@@ -1088,7 +1183,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 399,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "25737",
 "sec": 4,
@@ -1099,7 +1195,8 @@ window.DM_ITEMS = {
 "disc": 150,
 "price": 0,
 "opts": [],
-"kg": true
+"kg": true,
+"limit": 0
 },{
 "id": "186490",
 "sec": 4,
@@ -1110,7 +1207,8 @@ window.DM_ITEMS = {
 "disc": 130,
 "price": 0,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "164384",
 "sec": 4,
@@ -1121,7 +1219,8 @@ window.DM_ITEMS = {
 "disc": 40,
 "price": 158,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "37826",
 "sec": 4,
@@ -1132,7 +1231,8 @@ window.DM_ITEMS = {
 "disc": 120,
 "price": 469,
 "opts": [],
-"kg": true
+"kg": true,
+"limit": 0
 },{
 "id": "523520",
 "sec": 4,
@@ -1143,7 +1243,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 399,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "156613",
 "sec": 5,
@@ -1154,7 +1255,8 @@ window.DM_ITEMS = {
 "disc": 600,
 "price": 2399,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "1022328",
 "sec": 5,
@@ -1168,7 +1270,8 @@ window.DM_ITEMS = {
 "三號AA",
 "四號AAA"
 ],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "120108",
 "sec": 5,
@@ -1179,7 +1282,8 @@ window.DM_ITEMS = {
 "disc": 70,
 "price": 275,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "178024",
 "sec": 5,
@@ -1190,7 +1294,8 @@ window.DM_ITEMS = {
 "disc": 66,
 "price": 263,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "151628",
 "sec": 5,
@@ -1201,7 +1306,8 @@ window.DM_ITEMS = {
 "disc": 90,
 "price": 349,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "521441",
 "sec": 5,
@@ -1212,7 +1318,8 @@ window.DM_ITEMS = {
 "disc": 130,
 "price": 519,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "155650",
 "sec": 5,
@@ -1223,7 +1330,8 @@ window.DM_ITEMS = {
 "disc": 0,
 "price": 5299,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "161520",
 "sec": 6,
@@ -1234,7 +1342,8 @@ window.DM_ITEMS = {
 "disc": 3800,
 "price": 15199,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "125469",
 "sec": 6,
@@ -1245,7 +1354,8 @@ window.DM_ITEMS = {
 "disc": 7800,
 "price": 31199,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "139914",
 "sec": 6,
@@ -1256,7 +1366,8 @@ window.DM_ITEMS = {
 "disc": 2200,
 "price": 7699,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "142028",
 "sec": 6,
@@ -1267,7 +1378,8 @@ window.DM_ITEMS = {
 "disc": 710,
 "price": 2689,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "161292",
 "sec": 6,
@@ -1278,7 +1390,8 @@ window.DM_ITEMS = {
 "disc": 2200,
 "price": 8699,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "148106",
 "sec": 6,
@@ -1289,7 +1402,8 @@ window.DM_ITEMS = {
 "disc": 400,
 "price": 1599,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "144250",
 "sec": 6,
@@ -1300,7 +1414,8 @@ window.DM_ITEMS = {
 "disc": 900,
 "price": 3439,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "161424",
 "sec": 6,
@@ -1311,7 +1426,8 @@ window.DM_ITEMS = {
 "disc": 450,
 "price": 1649,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "161524",
 "sec": 6,
@@ -1322,7 +1438,8 @@ window.DM_ITEMS = {
 "disc": 500,
 "price": 1899,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "160000",
 "sec": 6,
@@ -1336,7 +1453,8 @@ window.DM_ITEMS = {
 "男款",
 "女款"
 ],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "139856",
 "sec": 6,
@@ -1347,7 +1465,8 @@ window.DM_ITEMS = {
 "disc": 130,
 "price": 439,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "139289",
 "sec": 6,
@@ -1358,7 +1477,8 @@ window.DM_ITEMS = {
 "disc": 84,
 "price": 335,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "865040",
 "sec": 6,
@@ -1369,7 +1489,8 @@ window.DM_ITEMS = {
 "disc": 120,
 "price": 419,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "126922",
 "sec": 6,
@@ -1380,7 +1501,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 399,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "121941",
 "sec": 6,
@@ -1391,7 +1513,8 @@ window.DM_ITEMS = {
 "disc": 120,
 "price": 469,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "227320",
 "sec": 6,
@@ -1402,7 +1525,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 359,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "149528",
 "sec": 6,
@@ -1413,7 +1537,8 @@ window.DM_ITEMS = {
 "disc": 70,
 "price": 269,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "128533",
 "sec": 6,
@@ -1424,7 +1549,8 @@ window.DM_ITEMS = {
 "disc": 60,
 "price": 239,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "56629",
 "sec": 6,
@@ -1438,7 +1564,8 @@ window.DM_ITEMS = {
 "細關東麵 416g x9包",
 "經濟包營養麵 1.25kg x4包"
 ],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "648080",
 "sec": 6,
@@ -1449,7 +1576,8 @@ window.DM_ITEMS = {
 "disc": 200,
 "price": 799,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "112845",
 "sec": 6,
@@ -1460,7 +1588,8 @@ window.DM_ITEMS = {
 "disc": 120,
 "price": 479,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "306692",
 "sec": 6,
@@ -1471,7 +1600,8 @@ window.DM_ITEMS = {
 "disc": 90,
 "price": 299,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "116958",
 "sec": 6,
@@ -1482,7 +1612,8 @@ window.DM_ITEMS = {
 "disc": 86,
 "price": 329,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "145184",
 "sec": 6,
@@ -1493,7 +1624,8 @@ window.DM_ITEMS = {
 "disc": 300,
 "price": 1175,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "103719",
 "sec": 6,
@@ -1504,7 +1636,8 @@ window.DM_ITEMS = {
 "disc": 310,
 "price": 1189,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "1838774",
 "sec": 6,
@@ -1515,7 +1648,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 399,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "145769",
 "sec": 6,
@@ -1526,7 +1660,8 @@ window.DM_ITEMS = {
 "disc": 80,
 "price": 299,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "136645",
 "sec": 6,
@@ -1537,7 +1672,8 @@ window.DM_ITEMS = {
 "disc": 80,
 "price": 319,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "90768",
 "sec": 6,
@@ -1548,7 +1684,8 @@ window.DM_ITEMS = {
 "disc": 90,
 "price": 359,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "126371",
 "sec": 6,
@@ -1559,7 +1696,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 375,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "224917",
 "sec": 6,
@@ -1570,7 +1708,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 369,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "154044",
 "sec": 6,
@@ -1581,7 +1720,8 @@ window.DM_ITEMS = {
 "disc": 80,
 "price": 309,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "161536",
 "sec": 6,
@@ -1592,7 +1732,8 @@ window.DM_ITEMS = {
 "disc": 60,
 "price": 239,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "126917",
 "sec": 6,
@@ -1603,7 +1744,8 @@ window.DM_ITEMS = {
 "disc": 54,
 "price": 215,
 "opts": [],
-"kg": true
+"kg": true,
+"limit": 0
 },{
 "id": "157061",
 "sec": 6,
@@ -1614,7 +1756,8 @@ window.DM_ITEMS = {
 "disc": 70,
 "price": 279,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "143333",
 "sec": 6,
@@ -1625,7 +1768,8 @@ window.DM_ITEMS = {
 "disc": 80,
 "price": 299,
 "opts": [],
-"kg": true
+"kg": true,
+"limit": 0
 },{
 "id": "991798",
 "sec": 6,
@@ -1636,7 +1780,8 @@ window.DM_ITEMS = {
 "disc": 880,
 "price": 3499,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "216306",
 "sec": 6,
@@ -1647,7 +1792,8 @@ window.DM_ITEMS = {
 "disc": 280,
 "price": 1119,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "132361",
 "sec": 6,
@@ -1658,7 +1804,8 @@ window.DM_ITEMS = {
 "disc": 260,
 "price": 1029,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "994336",
 "sec": 6,
@@ -1669,7 +1816,8 @@ window.DM_ITEMS = {
 "disc": 130,
 "price": 519,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "102999",
 "sec": 6,
@@ -1680,7 +1828,8 @@ window.DM_ITEMS = {
 "disc": 200,
 "price": 799,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "998437",
 "sec": 6,
@@ -1691,7 +1840,8 @@ window.DM_ITEMS = {
 "disc": 200,
 "price": 779,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "144635",
 "sec": 6,
@@ -1702,7 +1852,8 @@ window.DM_ITEMS = {
 "disc": 100,
 "price": 399,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "567872",
 "sec": 6,
@@ -1713,7 +1864,8 @@ window.DM_ITEMS = {
 "disc": 210,
 "price": 739,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "140489",
 "sec": 7,
@@ -1724,7 +1876,8 @@ window.DM_ITEMS = {
 "disc": 6000,
 "price": 19999,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "162384",
 "sec": 7,
@@ -1735,7 +1888,8 @@ window.DM_ITEMS = {
 "disc": 4400,
 "price": 17599,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "110258",
 "sec": 7,
@@ -1746,7 +1900,8 @@ window.DM_ITEMS = {
 "disc": 920,
 "price": 3679,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "158748",
 "sec": 7,
@@ -1757,7 +1912,8 @@ window.DM_ITEMS = {
 "disc": 1200,
 "price": 4799,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "144398",
 "sec": 7,
@@ -1768,7 +1924,8 @@ window.DM_ITEMS = {
 "disc": 1260,
 "price": 4939,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "154848",
 "sec": 7,
@@ -1779,7 +1936,8 @@ window.DM_ITEMS = {
 "disc": 800,
 "price": 3099,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "154389",
 "sec": 7,
@@ -1790,7 +1948,8 @@ window.DM_ITEMS = {
 "disc": 600,
 "price": 2399,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "149914",
 "sec": 7,
@@ -1801,7 +1960,8 @@ window.DM_ITEMS = {
 "disc": 2800,
 "price": 14195,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "150305",
 "sec": 7,
@@ -1812,7 +1972,8 @@ window.DM_ITEMS = {
 "disc": 4700,
 "price": 24499,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "143754",
 "sec": 7,
@@ -1823,7 +1984,8 @@ window.DM_ITEMS = {
 "disc": 230,
 "price": 769,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "1295724",
 "sec": 7,
@@ -1834,7 +1996,8 @@ window.DM_ITEMS = {
 "disc": 130,
 "price": 499,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "37670",
 "sec": 7,
@@ -1845,7 +2008,8 @@ window.DM_ITEMS = {
 "disc": 80,
 "price": 299,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "226691",
 "sec": 7,
@@ -1856,7 +2020,8 @@ window.DM_ITEMS = {
 "disc": 140,
 "price": 529,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "239289",
 "sec": 7,
@@ -1867,7 +2032,8 @@ window.DM_ITEMS = {
 "disc": 190,
 "price": 739,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "110972",
 "sec": 7,
@@ -1878,7 +2044,8 @@ window.DM_ITEMS = {
 "disc": 50,
 "price": 199,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "137365",
 "sec": 7,
@@ -1889,7 +2056,8 @@ window.DM_ITEMS = {
 "disc": 740,
 "price": 2959,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "161487",
 "sec": 7,
@@ -1900,7 +2068,8 @@ window.DM_ITEMS = {
 "disc": 160,
 "price": 639,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "212858",
 "sec": 7,
@@ -1911,7 +2080,8 @@ window.DM_ITEMS = {
 "disc": 150,
 "price": 849,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "2092132",
 "sec": 7,
@@ -1922,7 +2092,8 @@ window.DM_ITEMS = {
 "disc": 5600,
 "price": 22399,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "397716",
 "sec": 7,
@@ -1933,7 +2104,8 @@ window.DM_ITEMS = {
 "disc": 170,
 "price": 679,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 },{
 "id": "200763",
 "sec": 7,
@@ -1944,7 +2116,8 @@ window.DM_ITEMS = {
 "disc": 160,
 "price": 639,
 "opts": [],
-"kg": false
+"kg": false,
+"limit": 0
 }
 ]
 };
