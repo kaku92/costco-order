@@ -49,6 +49,7 @@ td.n{text-align:right;white-space:nowrap}
   <div class="acts" style="margin-top:20px"><button class="clear" id="wipe">清空全部訂單</button></div>
 </main>
 <div class="toast" id="toast"></div>
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
 
 <script src="config.js"></script>
 <script src="items.js"></script>
@@ -101,7 +102,7 @@ function render(){
     let lastSec=-1;
     agg.forEach(a=>{
       if(a.it.sec!==lastSec){lastSec=a.it.sec;h+=`<tr><td colspan="4" style="color:var(--blue);font-weight:700;padding-top:12px">${esc(D.sections[lastSec])}</td></tr>`;}
-      h+=`<tr><td>${esc(itemLabel(a.it,a.opt))}<div class="spec">ITEM ${esc(a.it.id)}${a.it.spec?"・"+esc(a.it.spec):""}</div><div class="spec">${esc(a.who.join("、"))}</div>${a.qty>1?`<div class="warn">共 ${a.qty} 件：每張會員卡限購 1 件優惠價</div>`:""}</td><td class="n"><b>${a.qty}</b></td><td class="n">${a.it.price?money(a.it.price):"現場"}</td><td class="n">${money(a.it.price*a.qty)}</td></tr>`;
+      h+=`<tr><td><div style="display:flex;gap:10px"><img class="thumb" src="img/${esc(a.it.id)}.jpg" alt="" loading="lazy" data-zoom="img/${esc(a.it.id)}.jpg" style="width:72px;height:72px"><div>${esc(itemLabel(a.it,a.opt))}<div class="spec">ITEM ${esc(a.it.id)}${a.it.spec?"・"+esc(a.it.spec):""}</div><div class="spec">${esc(a.who.join("、"))}</div>${a.qty>1?`<div class="warn">共 ${a.qty} 件：每張會員卡限購 1 件優惠價</div>`:""}</div></div></td><td class="n"><b>${a.qty}</b></td><td class="n">${a.it.price?money(a.it.price):"現場"}</td><td class="n">${money(a.it.price*a.qty)}</td></tr>`;
     });
     h+=`</table></div>`;
     $("view").innerHTML=h;
@@ -111,7 +112,7 @@ function render(){
       const r=res[i];
       h+=`<div class="cust${o.paid?" paid":""}"><div class="ch" data-tg="${i}"><span class="nm">${esc(o.n)}</span><span class="amt">${money(r.total)}</span><label class="pay" onclick="event.stopPropagation()"><input type="checkbox" data-paid="${i}"${o.paid?" checked":""}>已收</label></div>`+
         `<div class="cb" id="cb${i}" hidden><div class="meta">${esc([o.c,r.pickup,o.m&&("備註："+o.m)].filter(Boolean).join("｜"))}</div><table>`+
-        r.rows.map(x=>`<tr><td>${esc(itemLabel(x.it,x.opt))}</td><td class="n">${x.it.price?money(x.it.price):"現場"} × ${x.qty}</td><td class="n">${money(x.sub)}</td></tr>`).join("")+
+        r.rows.map(x=>`<tr><td><div style="display:flex;gap:8px;align-items:center"><img class="thumb" src="img/${esc(x.it.id)}.jpg" alt="" loading="lazy" data-zoom="img/${esc(x.it.id)}.jpg" style="width:48px;height:48px"><span>${esc(itemLabel(x.it,x.opt))}</span></div></td><td class="n">${x.it.price?money(x.it.price):"現場"} × ${x.qty}</td><td class="n">${money(x.sub)}</td></tr>`).join("")+
         (r.fee?`<tr><td>代購費</td><td></td><td class="n">${money(r.fee)}</td></tr>`:"")+
         (r.ship?`<tr><td>運費</td><td></td><td class="n">${money(r.ship)}</td></tr>`:"")+
         `<tr><td><b>合計</b></td><td></td><td class="n"><b>${money(r.total)}</b></td></tr></table>`+
@@ -121,6 +122,11 @@ function render(){
     $("view").innerHTML=h;
   }
 }
+document.addEventListener("click",e=>{
+  const z=e.target.closest("[data-zoom]");
+  if(z){e.stopPropagation();$("lbImg").src=z.dataset.zoom;$("lb").classList.add("open");return;}
+  if(e.target.closest("#lb"))$("lb").classList.remove("open");
+},true);
 $("view").onclick=e=>{
   const t=e.target.closest("[data-tg]");if(t){const b=$("cb"+t.dataset.tg);b.hidden=!b.hidden;return;}
   const d=e.target.closest("[data-del]");if(d&&confirm("刪除這筆訂單？")){orders.splice(+d.dataset.del,1);save();render();}

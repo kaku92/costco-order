@@ -52,6 +52,7 @@
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
 
 <script src="config.js"></script>
 <script src="items.js"></script>
@@ -90,6 +91,7 @@ function card(it){
   const pr=it.price?`<span class="price">${money(it.price)}${unit}</span>${it.disc&&it.orig?`<span class="orig">${money(it.orig)}</span><span class="save">省${it.disc}</span>`:""}`
                    :`<span class="price" style="font-size:15px">價格依現場</span><span class="save">省${it.disc}${it.kg?"/公斤":""}</span>`;
   let h=`<div class="card${itemQty(it)?" has":""}" data-card="${it.id}">`+
+    `<img class="pic" src="img/${esc(it.id)}.jpg" loading="lazy" alt="${esc(it.name)}" data-zoom="img/${esc(it.id)}.jpg">`+
     `<div class="row"><span class="brand">${esc(it.brand)}</span><span class="itemno">ITEM ${esc(it.id)}</span></div>`+
     `<div class="name">${esc(it.name)}</div>`+(it.spec?`<div class="spec">${esc(it.spec)}</div>`:"");
   if(it.opts.length){
@@ -143,7 +145,7 @@ $("pk").onchange=()=>{updateBar();fillSheet();};
 
 function fillSheet(){
   const r=calc(lines(),pkIdx());
-  $("lines").innerHTML=r.rows.map(x=>`<div class="ln"><div>${esc(itemLabel(x.it,x.opt))}${x.it.kg?'<div class="spec">秤重，金額為估計</div>':""}</div><div class="r">${x.it.price?money(x.it.price):"待確認"} × ${x.qty}<br><b>${money(x.sub)}</b></div></div>`).join("");
+  $("lines").innerHTML=r.rows.map(x=>`<div class="ln"><div class="l"><img class="thumb" src="img/${esc(x.it.id)}.jpg" alt="" data-zoom="img/${esc(x.it.id)}.jpg"><div>${esc(itemLabel(x.it,x.opt))}${x.it.kg?'<div class="spec">秤重，金額為估計</div>':""}</div></div><div class="r">${x.it.price?money(x.it.price):"待確認"} × ${x.qty}<br><b>${money(x.sub)}</b></div></div>`).join("");
   let t=`<span>商品 ${r.count} 件</span><span>${money(r.goods)}</span>`;
   if(r.fee)t+=`<span>代購費</span><span>${money(r.fee)}</span>`;
   if(r.ship)t+=`<span>運費（${esc(r.pickup)}）</span><span>${money(r.ship)}</span>`;
@@ -172,6 +174,12 @@ $("copyBtn").onclick=async()=>{
 };
 $("lineBtn").onclick=()=>{window.open("https://line.me/R/share?text="+encodeURIComponent(lastText),"_blank");};
 
+// 點圖放大
+document.addEventListener("click",e=>{
+  const z=e.target.closest("[data-zoom]");
+  if(z){$("lbImg").src=z.dataset.zoom;$("lb").classList.add("open");return;}
+  if(e.target.closest("#lb"))$("lb").classList.remove("open");
+});
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800);}
 
 tabs();render();updateBar();
