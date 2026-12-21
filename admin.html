@@ -27,6 +27,15 @@ td.n{text-align:right;white-space:nowrap}
 .cb{padding:0 12px 10px}
 .cb .meta{font-size:12.5px;color:var(--sub);margin:2px 0 6px}
 .pay{display:flex;align-items:center;gap:4px;font-size:13px}
+.buy{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.buy.done{opacity:.45}
+.bimg{width:150px;height:150px;object-fit:contain;border-radius:8px;background:#fff;flex:none;cursor:zoom-in;border:1px solid var(--line)}
+@media(min-width:700px){.bimg{width:200px;height:200px}}
+.binfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.bq{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13.5px}
+.qn{font-size:22px;font-weight:800;color:var(--red)}
+.got{margin-top:auto;font-weight:600}
+.got input{width:20px;height:20px}
 .del{background:none;border:0;color:var(--red);font-size:13px;cursor:pointer;text-decoration:underline}
 @media print{.toolbar,.box.input,.acts,.del,.pay input{display:none}header{background:#fff;color:#000}}
 </style>
@@ -62,6 +71,7 @@ $("meta").textContent=C.title+"｜DM 期間 "+C.period;
 const KEY=storeKey+"_orders";
 let orders=store.get(KEY,[]);   // [{...order, t:time, paid:bool}]
 let view="buy";
+const GOTKEY=storeKey+"_got";let got=store.get(GOTKEY,{});
 
 function save(){store.set(KEY,orders);}
 $("addBtn").onclick=()=>{
@@ -98,13 +108,19 @@ function render(){
   $("stats").innerHTML=`<div class="stat"><b>${orders.length}</b><span>位客人</span></div><div class="stat"><b>${agg.reduce((s,a)=>s+a.qty,0)}</b><span>件商品</span></div><div class="stat"><b>${money(total)}</b><span>應收總額</span></div><div class="stat"><b>${money(total-paid)}</b><span>尚未收款</span></div>`;
   if(!orders.length){$("view").innerHTML='<div class="empty">還沒有訂單，把客人傳的訂單貼到上面</div>';return;}
   if(view==="buy"){
-    let h='<div class="box"><table><tr><th>商品</th><th class="n">數量</th><th class="n">單價</th><th class="n">小計</th></tr>';
-    let lastSec=-1;
+    let h="";let lastSec=-1;
     agg.forEach(a=>{
-      if(a.it.sec!==lastSec){lastSec=a.it.sec;h+=`<tr><td colspan="4" style="color:var(--blue);font-weight:700;padding-top:12px">${esc(D.sections[lastSec])}</td></tr>`;}
-      h+=`<tr><td><div style="display:flex;gap:10px"><img class="thumb" src="img/${esc(a.it.id)}.jpg" alt="" loading="lazy" data-zoom="img/${esc(a.it.id)}.jpg" style="width:72px;height:72px"><div>${esc(itemLabel(a.it,a.opt))}<div class="spec">ITEM ${esc(a.it.id)}${a.it.spec?"・"+esc(a.it.spec):""}</div><div class="spec">${esc(a.who.join("、"))}</div>${a.qty>1?`<div class="warn">共 ${a.qty} 件：每張會員卡限購 1 件優惠價</div>`:""}</div></div></td><td class="n"><b>${a.qty}</b></td><td class="n">${a.it.price?money(a.it.price):"現場"}</td><td class="n">${money(a.it.price*a.qty)}</td></tr>`;
+      if(a.it.sec!==lastSec){lastSec=a.it.sec;h+=`<div class="sec-title">${esc(D.sections[lastSec])}</div>`;}
+      const gk=a.it.id+"|"+(a.opt?a.it.opts.indexOf(a.opt):-1);
+      h+=`<div class="buy${got[gk]?" done":""}"><img class="bimg" src="img/${esc(a.it.id)}.jpg" alt="" loading="lazy" data-zoom="img/${esc(a.it.id)}.jpg">`+
+        `<div class="binfo"><div class="name">${esc(itemLabel(a.it,a.opt))}</div>`+
+        `<div class="spec">ITEM ${esc(a.it.id)}${a.it.spec?"・"+esc(a.it.spec):""}</div>`+
+        `<div class="bq"><span class="qn">× ${a.qty}</span><span>${a.it.price?money(a.it.price)+" ／ 小計 "+money(a.it.price*a.qty):"價格依現場"}</span></div>`+
+        `<div class="spec">訂購：${esc(a.who.join("、"))}</div>`+
+        (a.qty>1?`<div class="warn">共 ${a.qty} 件：每張會員卡限購 1 件優惠價</div>`:"")+
+        `<label class="pay got"><input type="checkbox" data-got="${esc(a.it.id)}|${a.opt?a.it.opts.indexOf(a.opt):-1}"${got[a.it.id+"|"+(a.opt?a.it.opts.indexOf(a.opt):-1)]?" checked":""}>已買到</label>`+
+        `</div></div>`;
     });
-    h+=`</table></div>`;
     $("view").innerHTML=h;
   }else{
     let h="";
@@ -112,7 +128,7 @@ function render(){
       const r=res[i];
       h+=`<div class="cust${o.paid?" paid":""}"><div class="ch" data-tg="${i}"><span class="nm">${esc(o.n)}</span><span class="amt">${money(r.total)}</span><label class="pay" onclick="event.stopPropagation()"><input type="checkbox" data-paid="${i}"${o.paid?" checked":""}>已收</label></div>`+
         `<div class="cb" id="cb${i}" hidden><div class="meta">${esc([o.c,r.pickup,o.m&&("備註："+o.m)].filter(Boolean).join("｜"))}</div><table>`+
-        r.rows.map(x=>`<tr><td><div style="display:flex;gap:8px;align-items:center"><img class="thumb" src="img/${esc(x.it.id)}.jpg" alt="" loading="lazy" data-zoom="img/${esc(x.it.id)}.jpg" style="width:48px;height:48px"><span>${esc(itemLabel(x.it,x.opt))}</span></div></td><td class="n">${x.it.price?money(x.it.price):"現場"} × ${x.qty}</td><td class="n">${money(x.sub)}</td></tr>`).join("")+
+        r.rows.map(x=>`<tr><td><div style="display:flex;gap:8px;align-items:center"><img class="thumb" src="img/${esc(x.it.id)}.jpg" alt="" loading="lazy" data-zoom="img/${esc(x.it.id)}.jpg" style="width:64px;height:64px;object-fit:contain"><span>${esc(itemLabel(x.it,x.opt))}</span></div></td><td class="n">${x.it.price?money(x.it.price):"現場"} × ${x.qty}</td><td class="n">${money(x.sub)}</td></tr>`).join("")+
         (r.fee?`<tr><td>代購費</td><td></td><td class="n">${money(r.fee)}</td></tr>`:"")+
         (r.ship?`<tr><td>運費</td><td></td><td class="n">${money(r.ship)}</td></tr>`:"")+
         `<tr><td><b>合計</b></td><td></td><td class="n"><b>${money(r.total)}</b></td></tr></table>`+
@@ -131,7 +147,7 @@ $("view").onclick=e=>{
   const t=e.target.closest("[data-tg]");if(t){const b=$("cb"+t.dataset.tg);b.hidden=!b.hidden;return;}
   const d=e.target.closest("[data-del]");if(d&&confirm("刪除這筆訂單？")){orders.splice(+d.dataset.del,1);save();render();}
 };
-$("view").onchange=e=>{const p=e.target.closest("[data-paid]");if(p){orders[+p.dataset.paid].paid=p.checked;save();render();}};
+$("view").onchange=e=>{const g=e.target.closest("[data-got]");if(g){got[g.dataset.got]=g.checked;store.set(GOTKEY,got);g.closest(".buy").classList.toggle("done",g.checked);return;}const p=e.target.closest("[data-paid]");if(p){orders[+p.dataset.paid].paid=p.checked;save();render();}};
 
 $("csvBtn").onclick=()=>{
   if(!orders.length){toast("還沒有訂單");return;}
