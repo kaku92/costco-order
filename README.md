@@ -1,5 +1,9 @@
 # 好市多代購訂購網頁
 
+- 客人訂購頁：https://kaku92.github.io/costco-order/
+- 團主彙整頁：https://kaku92.github.io/costco-order/admin.html
+- Supabase 後台：https://supabase.com/dashboard/project/uivbosweavtdteazvgzw
+
 - `index.html`：給客人的訂購頁（選商品 → 自動算金額 → 產生訂單文字，用 LINE 傳給團主）
 - `admin.html`：團主彙整頁（貼上客人傳的訂單 → 採購清單、每人應付、收款勾選、匯出 CSV）
 - `config.js`：團主設定（代購費、取貨方式／運費、收單截止、注意事項）
