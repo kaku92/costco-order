@@ -38,16 +38,10 @@
       <div id="pkWrap"><label class="f" for="pk">取貨方式</label><select class="in" id="pk"></select></div>
       <label class="f" for="mm">備註（尺寸、顏色、可接受替代品等）</label>
       <textarea class="in" id="mm"></textarea>
-      <div class="acts"><button class="btn" id="makeBtn">產生訂單</button></div>
+      <div class="acts"><button class="btn" id="makeBtn">送出訂單</button></div>
     </div>
     <div id="step2" hidden>
-      <div id="okBox" class="okbox" hidden></div>
-      <pre class="out" id="out"></pre>
-      <div class="acts">
-        <button class="btn" id="copyBtn">複製訂單</button>
-        <button class="btn line" id="lineBtn">用 LINE 傳送</button>
-      </div>
-      <div class="hint" id="sendHint">請把整段文字（包含最後的訂單碼）傳給團主，不要截圖喔。</div>
+      <div id="okBox" class="okbox"></div>
       <div class="acts"><button class="btn ghost" id="backBtn">回去修改</button></div>
     </div>
   </div>
@@ -61,7 +55,7 @@
 <script src="common.js"></script>
 <script>
 (function(){
-const {C,D,byId,money,calc,orderText,store,esc,storeKey,itemLabel,db}=Shop;
+const {C,D,byId,money,calc,store,esc,storeKey,itemLabel,db}=Shop;
 const cloud=db();
 const $=id=>document.getElementById(id);
 document.title=C.title+"訂購單";
@@ -161,39 +155,19 @@ $("goBtn").onclick=()=>{fillSheet();$("step1").hidden=false;$("step2").hidden=tr
 sheet.onclick=e=>{if(e.target===sheet||e.target.closest("[data-close]"))sheet.classList.remove("open");};
 $("backBtn").onclick=()=>{$("step1").hidden=false;$("step2").hidden=true;$("sheetTitle").textContent="確認訂單";};
 
-let lastText="";
 $("makeBtn").onclick=async()=>{
   const n=$("nm").value.trim();
   if(!n){$("nm").focus();toast("請填名字");return;}
-  const o={v:1,p:C.period,n,c:$("ct").value.trim(),m:$("mm").value.trim(),k:pkIdx(),i:lines()};
+  if(!cloud){toast("系統載入失敗，請重新整理頁面");return;}
+  const o={p:C.period,n,c:$("ct").value.trim(),m:$("mm").value.trim(),k:pkIdx(),i:lines()};
   store.set(storeKey+"_me",{n:o.n,c:o.c,k:o.k});
-  lastText=orderText(o);
-  $("out").textContent=lastText;
-  let sent=false;
-  if(cloud){
-    $("makeBtn").disabled=true;$("makeBtn").textContent="送出中…";
-    const r=calc(o.i,o.k);
-    const {error}=await cloud.from("orders").insert({period:o.p,name:o.n,contact:o.c,note:o.m,pickup:o.k,items:o.i,total:r.total});
-    $("makeBtn").disabled=false;$("makeBtn").textContent="送出訂單";
-    sent=!error;
-    if(error)console.warn(error);
-  }
-  $("okBox").hidden=!cloud;
-  if(cloud){
-    $("okBox").className="okbox"+(sent?"":" fail");
-    $("okBox").textContent=sent?"✅ 訂單已送出，團主收到了！要修改的話，回去改完再送一次，會以最新的為準。":"⚠️ 網路送出失敗，請改用下面的按鈕把訂單傳給團主。";
-  }
-  $("out").hidden=cloud&&sent;
-  $("copyBtn").parentElement.hidden=cloud&&sent;
-  $("sendHint").hidden=cloud&&sent;
-  $("step1").hidden=true;$("step2").hidden=false;$("sheetTitle").textContent=cloud&&sent?"完成":"把訂單傳給團主";
+  $("makeBtn").disabled=true;$("makeBtn").textContent="送出中…";
+  const {error}=await cloud.from("orders").insert({period:o.p,name:o.n,contact:o.c,note:o.m,pickup:o.k,items:o.i,total:calc(o.i,o.k).total});
+  $("makeBtn").disabled=false;$("makeBtn").textContent="送出訂單";
+  if(error){console.warn(error);toast("送出失敗，請再按一次");return;}
+  $("okBox").textContent="✅ 訂單已送出，團主收到了！要修改的話，回去改完再送一次，會以最新的為準。";
+  $("step1").hidden=true;$("step2").hidden=false;$("sheetTitle").textContent="完成";
 };
-$("copyBtn").onclick=async()=>{
-  try{await navigator.clipboard.writeText(lastText);toast("已複製，貼到 LINE 給團主");}
-  catch(e){const r=document.createRange();r.selectNodeContents($("out"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("請長按選取後複製");}
-};
-$("lineBtn").onclick=()=>{window.open("https://line.me/R/share?text="+encodeURIComponent(lastText),"_blank");};
-
 // 點圖放大
 document.addEventListener("click",e=>{
   const z=e.target.closest("[data-zoom]");
@@ -202,7 +176,6 @@ document.addEventListener("click",e=>{
 });
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800);}
 
-if(cloud)$("makeBtn").textContent="送出訂單";
 tabs();render();updateBar();
 })();
 </script>
