@@ -1,33 +1,34 @@
--- 在 Supabase 後台 → SQL Editor 貼上整段執行
--- 先把最下面的 '你的Email' 換成你在 Supabase 建立的團主帳號 Email
+-- 目前資料庫的結構（已由 Claude 透過 Supabase 連接器建立，僅供參考）
+-- 團主名單：public.admins（只能在 Supabase 後台加人）
+-- 訂單：public.orders
+--   客人（anon）只能新增，不能讀；只有 admins 名單裡的人能讀／改／刪
 
-create table if not exists public.orders (
+create table public.admins (user_id uuid primary key references auth.users(id) on delete cascade);
+alter table public.admins enable row level security;
+
+create table public.orders (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
-  period text not null,
+  period text not null check (char_length(period) <= 60),
   name text not null check (char_length(name) between 1 and 50),
   contact text check (char_length(contact) <= 100),
   note text check (char_length(note) <= 500),
-  pickup int not null default 0,
+  pickup int not null default 0 check (pickup between 0 and 20),
   items jsonb not null check (jsonb_typeof(items) = 'array' and jsonb_array_length(items) between 1 and 200),
   total int,
   paid boolean not null default false
 );
-
 alter table public.orders enable row level security;
 
--- 客人（沒登入）只能新增訂單，不能看別人的
-drop policy if exists "anyone can place order" on public.orders;
-create policy "anyone can place order" on public.orders
-  for insert to anon, authenticated with check (paid = false);
+create schema private;
+create function private.is_admin() returns boolean language sql stable security definer set search_path = ''
+as $$ select exists (select 1 from public.admins where user_id = (select auth.uid())); $$;
 
--- 只有團主帳號能看、改、刪
-drop policy if exists "owner reads" on public.orders;
-create policy "owner reads" on public.orders
-  for select to authenticated using (auth.jwt() ->> 'email' = '你的Email');
-drop policy if exists "owner updates" on public.orders;
-create policy "owner updates" on public.orders
-  for update to authenticated using (auth.jwt() ->> 'email' = '你的Email');
-drop policy if exists "owner deletes" on public.orders;
-create policy "owner deletes" on public.orders
-  for delete to authenticated using (auth.jwt() ->> 'email' = '你的Email');
+create policy "customers place order" on public.orders for insert to anon with check (paid = false);
+create policy "admin inserts" on public.orders for insert to authenticated with check ((select private.is_admin()));
+create policy "admin reads"   on public.orders for select to authenticated using ((select private.is_admin()));
+create policy "admin updates" on public.orders for update to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy "admin deletes" on public.orders for delete to authenticated using ((select private.is_admin()));
+
+-- 新增團主：先在 Authentication → Users 建帳號，再執行
+-- insert into public.admins (user_id) select id from auth.users where email = '團主Email';

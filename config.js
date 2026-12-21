@@ -7,8 +7,8 @@ window.SHOP_CONFIG = {
 
   // Supabase（填了就改成線上收單；留空則用 LINE 傳訂單）
   // 只能填 Project URL 和 anon / publishable key，絕對不要填 service_role / secret key
-  supabaseUrl: "",
-  supabaseKey: "",
+  supabaseUrl: "https://uivbosweavtdteazvgzw.supabase.co",
+  supabaseKey: "sb_publishable_Os12tgUIFlhccsLD9k7p7g_tv2MfdS4",
 
   // 代購費（兩種可同時用，不收就填 0）
   feePerItem: 0,       // 每件加收多少元，例如 10

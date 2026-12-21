@@ -17,7 +17,7 @@ Repo → Settings → Pages → Source 選 `Deploy from a branch`，Branch 選 `
 約一分鐘後網址是 `https://<帳號>.github.io/<repo名稱>/`，團主頁是後面加 `admin.html`。
 
 ## 線上收單（Supabase）
-1. 在 Supabase 建專案，SQL Editor 執行 `supabase.sql`（先把裡面的 `你的Email` 換成團主帳號）
-2. Authentication → Users 建立團主帳號；關閉 Allow new users to sign up
-3. 把 Project URL 和 anon/publishable key 填進 `config.js`（不要填 service_role / secret key）
-沒填的話網站會自動用「LINE 傳訂單文字」的方式。
+- 專案：costco-order（東京），網址與公開金鑰已填在 `config.js`
+- 資料表結構見 `supabase.sql`：客人只能新增訂單；只有 `admins` 名單裡的帳號能在彙整頁看到訂單
+- 新增團主：Authentication → Users 建帳號後，SQL Editor 執行 `supabase.sql` 最後一行
+- 免費方案一週沒有活動會被暫停，到 Supabase 後台按 Restore 即可恢復，資料不會不見
