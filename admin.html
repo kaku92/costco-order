@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>團主彙整</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main{padding-bottom:40px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--blue)}
+.stat span{font-size:12px;color:var(--sub)}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{white-space:nowrap;font-size:12.5px;color:var(--sub);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.warn{color:var(--red);font-size:12px}
+.cust{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px}
+.cust.paid{opacity:.6}
+.ch{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}
+.ch .nm{flex:1;font-weight:700}
+.ch .amt{color:var(--red);font-weight:700}
+.cb{padding:0 12px 10px}
+.cb .meta{font-size:12.5px;color:var(--sub);margin:2px 0 6px}
+.pay{display:flex;align-items:center;gap:4px;font-size:13px}
+.del{background:none;border:0;color:var(--red);font-size:13px;cursor:pointer;text-decoration:underline}
+@media print{.toolbar,.box.input,.acts,.del,.pay input{display:none}header{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header><h1>團主彙整</h1><div class="meta" id="meta"></div></header>
+<main>
+  <div class="box input">
+    <label class="f" for="paste" style="margin-top:0">把客人傳來的訂單貼在這裡（可一次貼很多則，LINE 聊天記錄整段貼上也可以）</label>
+    <textarea class="in" id="paste" style="min-height:110px" placeholder="【好市多代購 訂單】…#訂單碼:xxxx#"></textarea>
+    <div class="acts"><button class="btn" id="addBtn">加入訂單</button><button class="btn ghost" id="csvBtn">匯出 Excel(CSV)</button></div>
+    <div class="hint">同一位客人再傳一次新訂單，會自動取代舊的。資料只存在這台裝置的瀏覽器裡。</div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" id="tabs" style="margin-bottom:10px">
+    <button class="tab on" data-v="buy">採購清單（依商品）</button>
+    <button class="tab" data-v="cust">收款（依客人）</button>
+  </div>
+  <div id="view"></div>
+  <div class="acts" style="margin-top:20px"><button class="clear" id="wipe">清空全部訂單</button></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="items.js"></script>
+<script src="common.js"></script>
+<script>
+(function(){
+const {C,D,byId,money,calc,parseOrders,store,esc,storeKey,itemLabel}=Shop;
+const $=id=>document.getElementById(id);
+$("meta").textContent=C.title+"｜DM 期間 "+C.period;
+const KEY=storeKey+"_orders";
+let orders=store.get(KEY,[]);   // [{...order, t:time, paid:bool}]
+let view="buy";
+
+function save(){store.set(KEY,orders);}
+$("addBtn").onclick=()=>{
+  const found=parseOrders($("paste").value);
+  if(!found.length){toast("找不到訂單碼，請確認有貼到 #訂單碼:…# 那一行");return;}
+  let add=0,rep=0,skip=0;
+  found.forEach(o=>{
+    if(orders.some(x=>x._code===o._code)){skip++;return;}
+    const i=orders.findIndex(x=>x.n===o.n&&(x.c||"")===(o.c||""));
+    o.t=Date.now();o.paid=false;
+    if(i>=0){orders[i]=o;rep++;}else{orders.push(o);add++;}
+  });
+  save();$("paste").value="";render();
+  toast(`新增 ${add} 筆`+(rep?`，更新 ${rep} 筆`:"")+(skip?`，重複略過 ${skip} 筆`:""));
+};
+$("tabs").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;view=b.dataset.v;document.querySelectorAll("#tabs .tab").forEach(t=>t.classList.toggle("on",t===b));render();};
+$("wipe").onclick=()=>{if(confirm("確定清空全部訂單？這無法復原。")){orders=[];save();render();}};
+
+function aggregate(){
+  const m={};
+  orders.forEach(o=>o.i.forEach(([id,oi,q])=>{
+    const it=byId[id];if(!it)return;
+    const k=id+"|"+oi;
+    (m[k]=m[k]||{it,opt:oi>=0?it.opts[oi]:"",qty:0,who:[]});
+    m[k].qty+=q;m[k].who.push(o.n+(q>1?"×"+q:""));
+  }));
+  return Object.values(m).sort((a,b)=>a.it.sec-b.it.sec||D.items.indexOf(a.it)-D.items.indexOf(b.it));
+}
+
+function render(){
+  const res=orders.map(o=>calc(o.i,o.k));
+  const total=res.reduce((s,r)=>s+r.total,0),paid=orders.reduce((s,o,i)=>s+(o.paid?res[i].total:0),0);
+  const agg=aggregate();
+  $("stats").innerHTML=`<div class="stat"><b>${orders.length}</b><span>位客人</span></div><div class="stat"><b>${agg.reduce((s,a)=>s+a.qty,0)}</b><span>件商品</span></div><div class="stat"><b>${money(total)}</b><span>應收總額</span></div><div class="stat"><b>${money(total-paid)}</b><span>尚未收款</span></div>`;
+  if(!orders.length){$("view").innerHTML='<div class="empty">還沒有訂單，把客人傳的訂單貼到上面</div>';return;}
+  if(view==="buy"){
+    let h='<div class="box"><table><tr><th>商品</th><th class="n">數量</th><th class="n">單價</th><th class="n">小計</th></tr>';
+    let lastSec=-1;
+    agg.forEach(a=>{
+      if(a.it.sec!==lastSec){lastSec=a.it.sec;h+=`<tr><td colspan="4" style="color:var(--blue);font-weight:700;padding-top:12px">${esc(D.sections[lastSec])}</td></tr>`;}
+      h+=`<tr><td>${esc(itemLabel(a.it,a.opt))}<div class="spec">ITEM ${esc(a.it.id)}${a.it.spec?"・"+esc(a.it.spec):""}</div><div class="spec">${esc(a.who.join("、"))}</div>${a.qty>1?`<div class="warn">共 ${a.qty} 件：每張會員卡限購 1 件優惠價</div>`:""}</td><td class="n"><b>${a.qty}</b></td><td class="n">${a.it.price?money(a.it.price):"現場"}</td><td class="n">${money(a.it.price*a.qty)}</td></tr>`;
+    });
+    h+=`</table></div>`;
+    $("view").innerHTML=h;
+  }else{
+    let h="";
+    orders.forEach((o,i)=>{
+      const r=res[i];
+      h+=`<div class="cust${o.paid?" paid":""}"><div class="ch" data-tg="${i}"><span class="nm">${esc(o.n)}</span><span class="amt">${money(r.total)}</span><label class="pay" onclick="event.stopPropagation()"><input type="checkbox" data-paid="${i}"${o.paid?" checked":""}>已收</label></div>`+
+        `<div class="cb" id="cb${i}" hidden><div class="meta">${esc([o.c,r.pickup,o.m&&("備註："+o.m)].filter(Boolean).join("｜"))}</div><table>`+
+        r.rows.map(x=>`<tr><td>${esc(itemLabel(x.it,x.opt))}</td><td class="n">${x.it.price?money(x.it.price):"現場"} × ${x.qty}</td><td class="n">${money(x.sub)}</td></tr>`).join("")+
+        (r.fee?`<tr><td>代購費</td><td></td><td class="n">${money(r.fee)}</td></tr>`:"")+
+        (r.ship?`<tr><td>運費</td><td></td><td class="n">${money(r.ship)}</td></tr>`:"")+
+        `<tr><td><b>合計</b></td><td></td><td class="n"><b>${money(r.total)}</b></td></tr></table>`+
+        (o.p!==C.period?`<div class="warn">這張訂單是 ${esc(o.p||"舊")} 期的</div>`:"")+
+        `<button class="del" data-del="${i}">刪除這筆</button></div></div>`;
+    });
+    $("view").innerHTML=h;
+  }
+}
+$("view").onclick=e=>{
+  const t=e.target.closest("[data-tg]");if(t){const b=$("cb"+t.dataset.tg);b.hidden=!b.hidden;return;}
+  const d=e.target.closest("[data-del]");if(d&&confirm("刪除這筆訂單？")){orders.splice(+d.dataset.del,1);save();render();}
+};
+$("view").onchange=e=>{const p=e.target.closest("[data-paid]");if(p){orders[+p.dataset.paid].paid=p.checked;save();render();}};
+
+$("csvBtn").onclick=()=>{
+  if(!orders.length){toast("還沒有訂單");return;}
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const rows=[["客人","聯絡","取貨","備註","ITEM","商品","選項","單價","數量","小計","該客人合計","已收款"]];
+  orders.forEach(o=>{const r=calc(o.i,o.k);r.rows.forEach(x=>rows.push([o.n,o.c,r.pickup,o.m,x.it.id,itemLabel(x.it,""),x.opt,x.it.price,x.qty,x.sub,r.total,o.paid?"是":""]));
+    if(r.fee)rows.push([o.n,"","","","","代購費","","","",r.fee,r.total,""]);
+    if(r.ship)rows.push([o.n,"","","","","運費","","","",r.ship,r.total,""]);});
+  const csv="\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="好市多訂單.csv";a.click();
+};
+
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200);}
+render();
+})();
+</script>
+</body>
+</html>

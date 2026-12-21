@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>好市多代購訂購單</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</header>
+<div class="notes"><details><summary>訂購須知</summary><ul id="notes"></ul></details></div>
+
+<div class="toolbar">
+  <input class="search" id="q" type="search" placeholder="搜尋商品，例如：衛生紙、咖啡、ITEM 編號">
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<main id="list"></main>
+
+<div class="bar">
+  <div class="sum"><b id="barTotal">$0</b><div id="barCount">尚未選購</div></div>
+  <button class="btn" id="goBtn" disabled>確認訂單</button>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="panel">
+    <h2><span id="sheetTitle">確認訂單</span><button class="x" data-close aria-label="關閉">×</button></h2>
+    <div id="step1">
+      <div class="lines" id="lines"></div>
+      <div class="tot" id="tot"></div>
+      <label class="f" for="nm">你的名字（必填）</label>
+      <input class="in" id="nm" autocomplete="name" placeholder="LINE 名稱或本名">
+      <label class="f" for="ct">電話 / 聯絡方式（選填）</label>
+      <input class="in" id="ct" inputmode="tel">
+      <div id="pkWrap"><label class="f" for="pk">取貨方式</label><select class="in" id="pk"></select></div>
+      <label class="f" for="mm">備註（尺寸、顏色、可接受替代品等）</label>
+      <textarea class="in" id="mm"></textarea>
+      <div class="acts"><button class="btn" id="makeBtn">產生訂單</button></div>
+    </div>
+    <div id="step2" hidden>
+      <pre class="out" id="out"></pre>
+      <div class="acts">
+        <button class="btn" id="copyBtn">複製訂單</button>
+        <button class="btn line" id="lineBtn">用 LINE 傳送</button>
+      </div>
+      <div class="hint">請把整段文字（包含最後的訂單碼）傳給團主，不要截圖喔。</div>
+      <div class="acts"><button class="btn ghost" id="backBtn">回去修改</button></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="items.js"></script>
+<script src="common.js"></script>
+<script>
+(function(){
+const {C,D,byId,money,calc,orderText,store,esc,storeKey,itemLabel}=Shop;
+const $=id=>document.getElementById(id);
+document.title=C.title+"訂購單";
+$("title").textContent=C.title;
+$("meta").textContent="DM 期間 "+C.period+(C.orderDeadline?"｜收單："+C.orderDeadline:"")+(C.lineId?"｜LINE："+C.lineId:"");
+const feeTxt=[];
+if(C.feePerItem)feeTxt.push("代購費每件 $"+C.feePerItem);
+if(C.feePercent)feeTxt.push("代購費 "+C.feePercent+"%");
+[...feeTxt,...C.notes].forEach(t=>{const li=document.createElement("li");li.textContent=t;$("notes").appendChild(li);});
+
+// 購物車：{ "id|optIndex": qty }
+let cart=store.get(storeKey+"_cart",{});
+const saved=store.get(storeKey+"_me",{});
+$("nm").value=saved.n||"";$("ct").value=saved.c||"";
+
+let tab="all",query="";
+function tabs(){
+  const t=[["all","全部"],["mine","已選"],...D.sections.map((s,i)=>[String(i),s])];
+  $("tabs").innerHTML=t.map(([k,l])=>`<button class="tab${k===tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
+}
+$("tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;tabs();render();window.scrollTo({top:$("list").offsetTop-110});};
+
+function qtyOf(id,oi){return cart[id+"|"+oi]||0}
+function itemQty(it){return it.opts.length?it.opts.reduce((s,_,i)=>s+qtyOf(it.id,i),0):qtyOf(it.id,-1)}
+
+function stepper(id,oi){return `<div class="step"><button data-d="-1" data-k="${id}|${oi}" aria-label="減少">−</button><span data-q="${id}|${oi}">${qtyOf(id,oi)}</span><button data-d="1" data-k="${id}|${oi}" aria-label="增加">+</button></div>`}
+
+function card(it){
+  const unit=it.kg?"<small>/公斤</small>":"";
+  const pr=it.price?`<span class="price">${money(it.price)}${unit}</span>${it.disc&&it.orig?`<span class="orig">${money(it.orig)}</span><span class="save">省${it.disc}</span>`:""}`
+                   :`<span class="price" style="font-size:15px">價格依現場</span><span class="save">省${it.disc}${it.kg?"/公斤":""}</span>`;
+  let h=`<div class="card${itemQty(it)?" has":""}" data-card="${it.id}">`+
+    `<div class="row"><span class="brand">${esc(it.brand)}</span><span class="itemno">ITEM ${esc(it.id)}</span></div>`+
+    `<div class="name">${esc(it.name)}</div>`+(it.spec?`<div class="spec">${esc(it.spec)}</div>`:"");
+  if(it.opts.length){
+    h+=`<div>${pr}</div>`;
+    it.opts.forEach((o,i)=>{h+=`<div class="optrow"><span class="ol">${esc(o)}</span>${stepper(it.id,i)}</div>`});
+  }else h+=`<div class="row"><div>${pr}</div>${stepper(it.id,-1)}</div>`;
+  return h+"</div>";
+}
+
+function match(it){
+  if(!query)return true;
+  const s=(it.brand+it.name+it.spec+it.id+it.opts.join("")).toLowerCase();
+  return query.split(/\s+/).every(w=>s.includes(w));
+}
+function render(){
+  let html="";
+  D.sections.forEach((s,i)=>{
+    if(tab!=="all"&&tab!=="mine"&&tab!==String(i))return;
+    const its=D.items.filter(it=>it.sec===i&&match(it)&&(tab!=="mine"||itemQty(it)));
+    if(!its.length)return;
+    html+=`<div class="sec-title">${esc(s)}</div><div class="grid">${its.map(card).join("")}</div>`;
+  });
+  $("list").innerHTML=html||`<div class="empty">${tab==="mine"?"還沒有選任何商品":"找不到符合的商品"}</div>`;
+}
+$("q").oninput=e=>{query=e.target.value.trim().toLowerCase();render();};
+
+function lines(){return Object.entries(cart).filter(([,q])=>q>0).map(([k,q])=>{const [id,oi]=k.split("|");return [id,+oi,q]}).filter(l=>byId[l[0]])}
+function pkIdx(){return +($("pk").value||0)}
+function updateBar(){
+  const r=calc(lines(),pkIdx());
+  $("barTotal").textContent=money(r.total);
+  $("barCount").textContent=r.count?`${r.rows.length} 項・共 ${r.count} 件`+(r.fee?`（含代購費 ${money(r.fee)}）`:""):"尚未選購";
+  $("goBtn").disabled=!r.count;
+}
+$("list").onclick=e=>{
+  const b=e.target.closest("[data-d]");if(!b)return;
+  const k=b.dataset.k,n=Math.max(0,Math.min(99,(cart[k]||0)+(+b.dataset.d)));
+  if(n)cart[k]=n;else delete cart[k];
+  store.set(storeKey+"_cart",cart);
+  document.querySelectorAll(`[data-q="${k}"]`).forEach(el=>el.textContent=n);
+  const id=k.split("|")[0],c=b.closest("[data-card]");
+  if(c)c.classList.toggle("has",itemQty(byId[id])>0);
+  updateBar();
+};
+
+// 取貨方式
+$("pk").innerHTML=C.pickup.map((p,i)=>`<option value="${i}">${esc(p.name)}${p.fee?"（+$"+p.fee+"）":""}</option>`).join("");
+if(C.pickup.length<2)$("pkWrap").hidden=true;
+if(saved.k!=null&&C.pickup[saved.k])$("pk").value=saved.k;
+$("pk").onchange=()=>{updateBar();fillSheet();};
+
+function fillSheet(){
+  const r=calc(lines(),pkIdx());
+  $("lines").innerHTML=r.rows.map(x=>`<div class="ln"><div>${esc(itemLabel(x.it,x.opt))}${x.it.kg?'<div class="spec">秤重，金額為估計</div>':""}</div><div class="r">${x.it.price?money(x.it.price):"待確認"} × ${x.qty}<br><b>${money(x.sub)}</b></div></div>`).join("");
+  let t=`<span>商品 ${r.count} 件</span><span>${money(r.goods)}</span>`;
+  if(r.fee)t+=`<span>代購費</span><span>${money(r.fee)}</span>`;
+  if(r.ship)t+=`<span>運費（${esc(r.pickup)}）</span><span>${money(r.ship)}</span>`;
+  t+=`<span class="big">應付合計</span><span class="big">${money(r.total)}</span>`;
+  if(r.unknown)t+=`<span style="grid-column:1/-1;font-size:12.5px;color:#6b7280">另有 ${r.unknown} 項價格依現場，未算入</span>`;
+  $("tot").innerHTML=t;
+}
+const sheet=$("sheet");
+$("goBtn").onclick=()=>{fillSheet();$("step1").hidden=false;$("step2").hidden=true;$("sheetTitle").textContent="確認訂單";sheet.classList.add("open");};
+sheet.onclick=e=>{if(e.target===sheet||e.target.closest("[data-close]"))sheet.classList.remove("open");};
+$("backBtn").onclick=()=>{$("step1").hidden=false;$("step2").hidden=true;$("sheetTitle").textContent="確認訂單";};
+
+let lastText="";
+$("makeBtn").onclick=()=>{
+  const n=$("nm").value.trim();
+  if(!n){$("nm").focus();toast("請填名字");return;}
+  const o={v:1,p:C.period,n,c:$("ct").value.trim(),m:$("mm").value.trim(),k:pkIdx(),i:lines()};
+  store.set(storeKey+"_me",{n:o.n,c:o.c,k:o.k});
+  lastText=orderText(o);
+  $("out").textContent=lastText;
+  $("step1").hidden=true;$("step2").hidden=false;$("sheetTitle").textContent="把訂單傳給團主";
+};
+$("copyBtn").onclick=async()=>{
+  try{await navigator.clipboard.writeText(lastText);toast("已複製，貼到 LINE 給團主");}
+  catch(e){const r=document.createRange();r.selectNodeContents($("out"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("請長按選取後複製");}
+};
+$("lineBtn").onclick=()=>{window.open("https://line.me/R/share?text="+encodeURIComponent(lastText),"_blank");};
+
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800);}
+
+tabs();render();updateBar();
+})();
+</script>
+</body>
+</html>
