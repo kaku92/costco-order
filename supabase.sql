@@ -32,3 +32,11 @@ create policy "admin deletes" on public.orders for delete to authenticated using
 
 -- 新增團主：先在 Authentication → Users 建帳號，再執行
 -- insert into public.admins (user_id) select id from auth.users where email = '團主Email';
+
+-- 已買到的件數（3 位團主共用）
+create table public.purchases (
+  period text not null, item_key text not null, qty int not null check (qty between 0 and 999),
+  updated_at timestamptz not null default now(), primary key (period, item_key)
+);
+alter table public.purchases enable row level security;
+-- 只有 admins 能讀寫（policies 同 orders，用 private.is_admin()）

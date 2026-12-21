@@ -36,6 +36,7 @@ td.n{text-align:right;white-space:nowrap}
 .qn{font-size:22px;font-weight:800;color:var(--red)}
 .got{margin-top:auto;font-weight:600}
 .got input{width:20px;height:20px}
+.more{font-size:13px;font-weight:700;color:#b45309;background:#fff4e0;border-radius:6px;padding:3px 7px;align-self:flex-start}
 .del{background:none;border:0;color:var(--red);font-size:13px;cursor:pointer;text-decoration:underline}
 @media print{.toolbar,.box.input,.acts,.del,.pay input{display:none}header{background:#fff;color:#000}}
 </style>
@@ -86,7 +87,7 @@ const cloud=db();               // 有設定 Supabase 就是線上模式
 let all=[];                     // 全部訂單 [{id?,n,c,m,k,i,p,paid,t}]
 let orders=[],olds=[];          // 有效訂單 / 被新訂單取代的舊訂單
 let view="buy";
-const GOTKEY=storeKey+"_got";let got=store.get(GOTKEY,{});
+const GOTKEY=storeKey+"_got2";let got={};   // { "ITEM|選項": 已買件數 }
 
 // 同一人（名字+聯絡方式）以最新一張為準
 function split(){
@@ -98,13 +99,25 @@ function split(){
 const fromRow=r=>({id:r.id,n:r.name,c:r.contact||"",m:r.note||"",k:r.pickup||0,i:r.items,p:r.period,paid:r.paid,t:Date.parse(r.created_at)});
 
 async function load(){
-  if(!cloud){all=store.get(KEY,[]);split();render();return;}
-  const {data,error}=await cloud.from("orders").select("*").eq("period",C.period).order("created_at");
-  if(error){toast("讀取失敗："+error.message);return;}
-  all=data.map(fromRow);split();render();
+  if(!cloud){all=store.get(KEY,[]);got=store.get(GOTKEY,{});split();render();return;}
+  const [r1,r2]=await Promise.all([
+    cloud.from("orders").select("*").eq("period",C.period).order("created_at"),
+    cloud.from("purchases").select("item_key,qty").eq("period",C.period)]);
+  if(r1.error){toast("讀取失敗："+r1.error.message);return;}
+  all=r1.data.map(fromRow);
+  got={};(r2.data||[]).forEach(r=>{got[r.item_key]=r.qty;});
+  split();render();
   $("cloudInfo").textContent="線上收單中・最後更新 "+new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});
 }
 function saveLocal(){store.set(KEY,all);}
+async function setGot(k,q){
+  const old=got[k];if(q>0)got[k]=q;else delete got[k];
+  if(!cloud){store.set(GOTKEY,got);return true;}
+  const r=q>0?await cloud.from("purchases").upsert({period:C.period,item_key:k,qty:q,updated_at:new Date().toISOString()})
+             :await cloud.from("purchases").delete().eq("period",C.period).eq("item_key",k);
+  if(r.error){if(old)got[k]=old;else delete got[k];toast("更新失敗："+r.error.message);return false;}
+  return true;
+}
 
 $("addBtn").onclick=async()=>{
   const found=parseOrders($("paste").value);
@@ -123,8 +136,8 @@ $("addBtn").onclick=async()=>{
 $("tabs").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;view=b.dataset.v;document.querySelectorAll("#tabs .tab").forEach(t=>t.classList.toggle("on",t===b));render();};
 $("wipe").onclick=async()=>{
   if(!confirm("確定清空這期全部訂單？這無法復原。"))return;
-  if(cloud){const {error}=await cloud.from("orders").delete().eq("period",C.period);if(error){toast("刪除失敗："+error.message);return;}load();return;}
-  all=[];saveLocal();split();render();
+  if(cloud){const {error}=await cloud.from("orders").delete().eq("period",C.period);if(error){toast("刪除失敗："+error.message);return;}await cloud.from("purchases").delete().eq("period",C.period);load();return;}
+  all=[];got={};saveLocal();store.set(GOTKEY,got);split();render();
 };
 
 function aggregate(){
@@ -162,13 +175,15 @@ function render(){
     agg.forEach(a=>{
       if(a.it.sec!==lastSec){lastSec=a.it.sec;h+=`<div class="sec-title">${esc(D.sections[lastSec])}</div>`;}
       const gk=a.it.id+"|"+(a.opt?a.it.opts.indexOf(a.opt):-1);
-      h+=`<div class="buy${got[gk]?" done":""}"><img class="bimg" src="img/${esc(a.it.id)}.jpg" alt="" loading="lazy" data-zoom="img/${esc(a.it.id)}.jpg">`+
+      const bought=got[gk]||0, done=bought>=a.qty, partial=bought>0&&!done;
+      h+=`<div class="buy${done?" done":""}"><img class="bimg" src="img/${esc(a.it.id)}.jpg" alt="" loading="lazy" data-zoom="img/${esc(a.it.id)}.jpg">`+
         `<div class="binfo"><div class="name">${esc(itemLabel(a.it,a.opt))}</div>`+
         `<div class="spec">ITEM ${esc(a.it.id)}${a.it.spec?"・"+esc(a.it.spec):""}</div>`+
         `<div class="bq"><span class="qn">× ${a.qty}</span><span>${a.it.price?money(a.it.price)+" ／ 小計 "+money(a.it.price*a.qty):"價格依現場"}</span></div>`+
         `<div class="spec">訂購：${esc(a.who.join("、"))}</div>`+
         (a.qty>1?`<div class="warn">共 ${a.qty} 件：每張會員卡限購 1 件優惠價</div>`:"")+
-        `<label class="pay got"><input type="checkbox" data-got="${esc(gk)}"${got[gk]?" checked":""}>已買到</label>`+
+        (partial?`<div class="more">已買 ${bought} 件，還差 ${a.qty-bought} 件（後來有人加訂）</div>`:"")+
+        `<label class="pay got"><input type="checkbox" data-got="${esc(gk)}" data-qty="${a.qty}"${done?" checked":""}>${partial?"剩下的也買到了":"已買到"}</label>`+
         `</div></div>`;
     });
     $("view").innerHTML=h;
@@ -189,14 +204,17 @@ $("view").onclick=async e=>{
   const t=e.target.closest("[data-tg]");if(t){const b=$("cb"+t.dataset.tg);b.hidden=!b.hidden;return;}
   const d=e.target.closest("[data-del]");
   if(d&&confirm("刪除這筆訂單？")){
-    const o=pick(d.dataset.del);
-    if(cloud){const {error}=await cloud.from("orders").delete().eq("id",o.id);if(error){toast("刪除失敗："+error.message);return;}load();return;}
-    all.splice(all.indexOf(o),1);saveLocal();split();render();
+    const o=pick(d.dataset.del), active=orders.includes(o);
+    if(cloud){const {error}=await cloud.from("orders").delete().eq("id",o.id);if(error){toast("刪除失敗："+error.message);return;}}
+    else{all.splice(all.indexOf(o),1);saveLocal();}
+    // 刪掉的訂單已經買到的件數，要從「已買」扣掉，免得之後別人訂同樣商品被當成已買
+    if(active){for(const [id,oi,q] of o.i){const k=id+"|"+oi;if(got[k])await setGot(k,Math.max(0,got[k]-q));}}
+    if(cloud)load();else{split();render();}
   }
 };
 $("view").onchange=async e=>{
   const g=e.target.closest("[data-got]");
-  if(g){got[g.dataset.got]=g.checked;store.set(GOTKEY,got);g.closest(".buy").classList.toggle("done",g.checked);return;}
+  if(g){g.disabled=true;await setGot(g.dataset.got,g.checked?+g.dataset.qty:0);render();return;}
   const p=e.target.closest("[data-paid]");
   if(p){
     const o=pick(p.dataset.paid);o.paid=p.checked;
