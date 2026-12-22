@@ -42,8 +42,7 @@
       <div class="acts"><button class="btn" id="makeBtn">送出訂單</button></div>
     </div>
     <div id="step3" hidden>
-      <label class="f" for="lkN">名字（跟下單時填的一樣）</label><input class="in" id="lkN">
-      <label class="f" for="lkC">電話 / 聯絡方式（下單時沒填就留空）</label><input class="in" id="lkC" inputmode="tel">
+      <label class="f" for="lkN">下單時填的名字</label><input class="in" id="lkN">
       <div class="acts"><button class="btn" id="lkGo">查詢</button></div>
       <div id="lkOut" style="margin-top:14px"></div>
     </div>
@@ -220,7 +219,7 @@ $("makeBtn").onclick=async()=>{
 // 查詢我的訂單
 $("lookBtn").onclick=()=>{
   const me=store.get(storeKey+"_me",{});
-  $("lkN").value=me.n||"";$("lkC").value=me.c||"";$("lkOut").innerHTML="";
+  $("lkN").value=me.n||"";$("lkOut").innerHTML="";
   showStep("step3","查詢我的訂單");sheet.classList.add("open");
 };
 $("lkGo").onclick=async()=>{
@@ -228,13 +227,18 @@ $("lkGo").onclick=async()=>{
   if(!n){$("lkN").focus();toast("請填名字");return;}
   if(!cloud){toast("系統載入失敗，請重新整理頁面");return;}
   $("lkOut").innerHTML='<div class="hint">查詢中…</div>';
-  const {data,error}=await cloud.rpc("my_order",{p_period:C.period,p_name:n,p_contact:$("lkC").value.trim()});
+  const {data,error}=await cloud.rpc("my_orders",{p_period:C.period,p_name:n});
   if(error){$("lkOut").innerHTML='<div class="hint">查詢失敗，請再試一次</div>';return;}
-  if(!data||!data.length){$("lkOut").innerHTML='<div class="okbox fail">查不到這期的訂單。請確認名字和電話跟下單時填的完全一樣（電話沒填就留空）。</div>';return;}
-  const o=data[0],sm=summaryHTML(o.items,o.pickup||0);
-  const t=new Date(o.created_at).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
-  $("lkOut").innerHTML=`<div class="okbox">${o.paid?"✅ 已付款":"🕒 尚未付款"}・下單時間 ${esc(t)}</div><div class="lines">${sm.lines}</div><div class="tot">${sm.tot}</div>`+(o.note?`<div class="hint">備註：${esc(o.note)}</div>`:"")+`<div class="hint">這是你最新送出的那張訂單。</div>`;
+  if(!data||!data.length){$("lkOut").innerHTML='<div class="okbox fail">查不到這期的訂單。請確認名字跟下單時填的完全一樣。</div>';return;}
+  let h=data.length>1?`<div class="okbox fail">有 ${data.length} 張同名的訂單，請看電話末三碼找你自己的那張。</div>`:"";
+  data.forEach(o=>{
+    const sm=summaryHTML(o.items,o.pickup||0);
+    const t=new Date(o.created_at).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+    h+=`<div class="okbox"${data.length>1?' style="margin-top:14px"':""}>${o.paid?"✅ 已付款":"🕒 尚未付款"}・下單時間 ${esc(t)}${data.length>1?`<br>電話：${o.contact_hint?esc(o.contact_hint):"（沒填）"}`:""}</div><div class="lines">${sm.lines}</div><div class="tot">${sm.tot}</div>`+(o.note?`<div class="hint">備註：${esc(o.note)}</div>`:"");
+  });
+  $("lkOut").innerHTML=h+`<div class="hint">顯示的是最新送出的那張訂單。</div>`;
 };
+$("lkN").onkeydown=e=>{if(e.key==="Enter")$("lkGo").click();};
 // 點圖放大
 document.addEventListener("click",e=>{
   const z=e.target.closest("[data-zoom]");
