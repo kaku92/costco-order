@@ -37,6 +37,8 @@ td.n{text-align:right;white-space:nowrap}
 .got{margin-top:auto;font-weight:600}
 .got input{width:20px;height:20px}
 .more{font-size:13px;font-weight:700;color:#b45309;background:#fff4e0;border-radius:6px;padding:3px 7px;align-self:flex-start}
+.dupbar{background:#fff4e0;border:1px solid #f3c77a;color:#8a4b00;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.5;font-weight:600}
+.tag.dup{background:#fff4e0;color:#b45309}
 .del{background:none;border:0;color:var(--red);font-size:13px;cursor:pointer;text-decoration:underline}
 @media print{.toolbar,.box.input,.acts,.del,.pay input{display:none}header{background:#fff;color:#000}}
 </style>
@@ -90,7 +92,14 @@ function split(){
   all.forEach(o=>{const k=o.n+"\u0000"+(o.c||"");if(!latest[k]||o.t>latest[k].t)latest[k]=o;});
   orders=all.filter(o=>latest[o.n+"\u0000"+(o.c||"")]===o).sort((a,b)=>a.t-b.t);
   olds=all.filter(o=>!orders.includes(o)).sort((a,b)=>b.t-a.t);
+  // 可能重複：有效訂單中，名字相同（忽略空格、大小寫）但聯絡方式不同
+  const byName={};
+  orders.forEach(o=>{const k=normName(o.n);(byName[k]=byName[k]||[]).push(o);});
+  dupKeys=new Set(Object.keys(byName).filter(k=>byName[k].length>1));
 }
+const normName=n=>String(n).replace(/\s+/g,"").toLowerCase();
+let dupKeys=new Set();
+const isDup=o=>dupKeys.has(normName(o.n));
 const fromRow=r=>({id:r.id,n:r.name,c:r.contact||"",m:r.note||"",k:r.pickup||0,i:r.items,p:r.period,paid:r.paid,t:Date.parse(r.created_at)});
 
 async function load(){
@@ -129,7 +138,7 @@ function aggregate(){
     const it=byId[id];if(!it)return;
     const k=id+"|"+oi;
     (m[k]=m[k]||{it,opt:oi>=0?it.opts[oi]:"",qty:0,who:[]});
-    m[k].qty+=q;m[k].who.push(o.n+(q>1?"×"+q:""));
+    m[k].qty+=q;m[k].who.push(o.n+(isDup(o)?"⚠️":"")+(q>1?"×"+q:""));
   }));
   return Object.values(m).sort((a,b)=>a.it.sec-b.it.sec||D.items.indexOf(a.it)-D.items.indexOf(b.it));
 }
@@ -137,7 +146,7 @@ const when=t=>new Date(t).toLocaleString("zh-TW",{month:"numeric",day:"numeric",
 
 function custCard(o,key,isOld){
   const r=calc(o.i,o.k);
-  return `<div class="cust${o.paid?" paid":""}"><div class="ch" data-tg="${key}"><span class="nm">${esc(o.n)}${isOld?' <span class="tag">已被新訂單取代</span>':""}</span><span class="amt">${money(r.total)}</span>`+
+  return `<div class="cust${o.paid?" paid":""}"><div class="ch" data-tg="${key}"><span class="nm">${esc(o.n)}${!isOld&&isDup(o)?` <span class="tag dup">可能重複</span><div class="spec">${esc(o.c||"（沒填電話）")}・${when(o.t)}</div>`:""}${isOld?' <span class="tag">已被新訂單取代</span>':""}</span><span class="amt">${money(r.total)}</span>`+
     (isOld?"":`<label class="pay" onclick="event.stopPropagation()"><input type="checkbox" data-paid="${key}"${o.paid?" checked":""}>已收</label>`)+`</div>`+
     `<div class="cb" id="cb${key}" hidden><div class="meta">${esc([when(o.t),o.c,r.pickup,o.m&&("備註："+o.m)].filter(Boolean).join("｜"))}</div><table>`+
     r.rows.map(x=>`<tr><td><div style="display:flex;gap:8px;align-items:center"><img class="thumb" src="img/${esc(x.it.id)}.jpg" alt="" loading="lazy" data-zoom="img/${esc(x.it.id)}.jpg" style="width:64px;height:64px;object-fit:contain"><span>${esc(itemLabel(x.it,x.opt))}</span></div></td><td class="n">${x.it.price?money(x.it.price):"現場"} × ${x.qty}</td><td class="n">${money(x.sub)}</td></tr>`).join("")+
@@ -153,8 +162,9 @@ function render(){
   const agg=aggregate();
   $("stats").innerHTML=`<div class="stat"><b>${orders.length}</b><span>位客人</span></div><div class="stat"><b>${agg.reduce((s,a)=>s+a.qty,0)}</b><span>件商品</span></div><div class="stat"><b>${money(total)}</b><span>應收總額</span></div><div class="stat"><b>${money(total-paid)}</b><span>尚未收款</span></div>`;
   if(!orders.length){$("view").innerHTML=`<div class="empty">這期還沒有人下單</div>`;return;}
+  const dupBanner=dupKeys.size?`<div class="dupbar">⚠️ 有 ${dupKeys.size} 組「同名但電話不同」的訂單，可能是同一人重複下單：${[...dupKeys].map(k=>esc(orders.find(o=>normName(o.n)===k).n)).join("、")}。請到「收款」確認，重複的那張刪掉即可。</div>`:"";
   if(view==="buy"){
-    let h="";let lastSec=-1;
+    let h=dupBanner;let lastSec=-1;
     agg.forEach(a=>{
       if(a.it.sec!==lastSec){lastSec=a.it.sec;h+=`<div class="sec-title">${esc(D.sections[lastSec])}</div>`;}
       const gk=a.it.id+"|"+(a.opt?a.it.opts.indexOf(a.opt):-1);
@@ -172,7 +182,7 @@ function render(){
     });
     $("view").innerHTML=h;
   }else{
-    let h=orders.map((o,i)=>custCard(o,"a"+i,false)).join("");
+    let h=dupBanner+orders.map((o,i)=>custCard(o,"a"+i,false)).join("");
     if(olds.length)h+=`<div class="sec-title" style="color:var(--sub)">舊版訂單（同一人後來重新下單，不算進金額）</div>`+olds.map((o,i)=>custCard(o,"o"+i,true)).join("");
     $("view").innerHTML=h;
   }
