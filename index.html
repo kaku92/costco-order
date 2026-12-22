@@ -42,7 +42,7 @@
     </div>
     <div id="step2" hidden>
       <div id="okBox" class="okbox"></div>
-      <div class="acts"><button class="btn ghost" id="backBtn">回去修改</button></div>
+      <div class="acts"><button class="btn ghost" id="backBtn">好</button></div>
     </div>
   </div>
 </div>
@@ -67,7 +67,8 @@ if(C.feePercent)feeTxt.push("代購費 "+C.feePercent+"%");
 [...feeTxt,...C.notes].forEach(t=>{const li=document.createElement("li");li.textContent=t;$("notes").appendChild(li);});
 
 // 購物車：{ "id|optIndex": qty }
-let cart=store.get(storeKey+"_cart",{});
+let cart={};   // 不保存：重新整理就清空
+try{Object.keys(localStorage).filter(k=>k.endsWith("_cart")).forEach(k=>localStorage.removeItem(k));}catch(e){}
 const saved=store.get(storeKey+"_me",{});
 $("nm").value=saved.n||"";$("ct").value=saved.c||"";
 
@@ -140,7 +141,6 @@ $("list").onclick=e=>{
   if(+b.dataset.d>0&&itemQty(byId[id0])>=remain(id0)){toast(remain(id0)?`這項限量，目前只剩 ${remain(id0)} 件`:"這項已經額滿了");return;}
   const n=Math.max(0,Math.min(99,(cart[k]||0)+(+b.dataset.d)));
   if(n)cart[k]=n;else delete cart[k];
-  store.set(storeKey+"_cart",cart);
   document.querySelectorAll(`[data-q="${k}"]`).forEach(el=>el.textContent=n);
   const id=k.split("|")[0],c=b.closest("[data-card]");
   if(c)c.classList.toggle("has",itemQty(byId[id])>0);
@@ -166,7 +166,7 @@ function fillSheet(){
 const sheet=$("sheet");
 $("goBtn").onclick=()=>{fillSheet();$("step1").hidden=false;$("step2").hidden=true;$("sheetTitle").textContent="確認訂單";sheet.classList.add("open");};
 sheet.onclick=e=>{if(e.target===sheet||e.target.closest("[data-close]"))sheet.classList.remove("open");};
-$("backBtn").onclick=()=>{$("step1").hidden=false;$("step2").hidden=true;$("sheetTitle").textContent="確認訂單";};
+$("backBtn").onclick=()=>{sheet.classList.remove("open");};
 
 $("makeBtn").onclick=async()=>{
   const n=$("nm").value.trim();
@@ -184,15 +184,15 @@ $("makeBtn").onclick=async()=>{
       // 把這項的數量降到剩下的件數
       let over=itemQty(it)-left;
       Object.keys(cart).filter(k=>k.split("|")[0]===m[1]).reverse().forEach(k=>{const d=Math.min(over,cart[k]);cart[k]-=d;over-=d;if(!cart[k])delete cart[k];});
-      store.set(storeKey+"_cart",cart);
-      await loadStock();fillSheet();
+          await loadStock();fillSheet();
       toast(left?`「${it.name}」被訂走了，只剩 ${left} 件，已幫你調整，請再確認一次`:`「${it.name}」已經額滿，已從訂單移除，請再確認一次`);
       return;
     }
     console.warn(error);toast("送出失敗，請再按一次");return;
   }
   loadStock();
-  $("okBox").textContent="✅ 訂單已送出，團主收到了！要修改的話，回去改完再送一次，會以最新的為準。";
+  $("okBox").textContent="✅ 訂單已送出，團主收到了！要修改的話，重新選好商品再送一次，會以最新的那張為準。";
+  cart={};render();updateBar();$("mm").value="";
   $("step1").hidden=true;$("step2").hidden=false;$("sheetTitle").textContent="完成";
 };
 // 點圖放大
