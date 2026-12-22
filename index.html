@@ -72,6 +72,17 @@ const saved=store.get(storeKey+"_me",{});
 $("nm").value=saved.n||"";$("ct").value=saved.c||"";
 
 let tab="all",query="";
+// 限量商品：{ ITEM: {cap, sold} }，sold 不含自己之前的訂單
+let stock={};
+const remain=id=>stock[id]?Math.max(0,stock[id].cap-stock[id].sold):Infinity;
+async function loadStock(){
+  if(!cloud)return;
+  const me=store.get(storeKey+"_me",{});
+  const {data,error}=await cloud.rpc("stock_status",{p_period:C.period,p_name:me.n||null,p_contact:me.c||null});
+  if(error){console.warn(error);return;}
+  stock={};data.forEach(r=>{stock[r.item_id]={cap:r.cap,sold:r.sold};});
+  render();updateBar();
+}
 function tabs(){
   const t=[["all","全部"],["mine","已選"],...D.sections.map((s,i)=>[String(i),s])];
   $("tabs").innerHTML=t.map(([k,l])=>`<button class="tab${k===tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
@@ -90,7 +101,7 @@ function card(it){
   let h=`<div class="card${itemQty(it)?" has":""}" data-card="${it.id}">`+
     `<img class="pic" src="img/${esc(it.id)}.jpg" loading="lazy" alt="${esc(it.name)}" data-zoom="img/${esc(it.id)}.jpg">`+
     `<div class="row"><span class="brand">${esc(it.brand)}</span><span class="itemno">ITEM ${esc(it.id)}</span></div>`+
-    `<div class="name">${esc(it.name)}${it.limit?` <span class="tag" style="background:#fdecec;color:#a11">每卡限購${it.limit}件</span>`:""}</div>`+(it.spec?`<div class="spec">${esc(it.spec)}</div>`:"");
+    `<div class="name">${esc(it.name)}${it.limit?` <span class="tag" style="background:#fdecec;color:#a11">每卡限購${it.limit}件</span>`:""}${stock[it.id]?(remain(it.id)>0?` <span class="tag" style="background:#fff4e0;color:#b45309">限量${stock[it.id].cap}・剩${remain(it.id)}</span>`:` <span class="tag" style="background:#eee;color:#666">已額滿</span>`):""}</div>`+(it.spec?`<div class="spec">${esc(it.spec)}</div>`:"");
   if(it.opts.length){
     h+=`<div>${pr}</div>`;
     it.opts.forEach((o,i)=>{h+=`<div class="optrow"><span class="ol">${esc(o)}</span>${stepper(it.id,i)}</div>`});
@@ -125,7 +136,9 @@ function updateBar(){
 }
 $("list").onclick=e=>{
   const b=e.target.closest("[data-d]");if(!b)return;
-  const k=b.dataset.k,n=Math.max(0,Math.min(99,(cart[k]||0)+(+b.dataset.d)));
+  const k=b.dataset.k,id0=k.split("|")[0];
+  if(+b.dataset.d>0&&itemQty(byId[id0])>=remain(id0)){toast(remain(id0)?`這項限量，目前只剩 ${remain(id0)} 件`:"這項已經額滿了");return;}
+  const n=Math.max(0,Math.min(99,(cart[k]||0)+(+b.dataset.d)));
   if(n)cart[k]=n;else delete cart[k];
   store.set(storeKey+"_cart",cart);
   document.querySelectorAll(`[data-q="${k}"]`).forEach(el=>el.textContent=n);
@@ -164,7 +177,21 @@ $("makeBtn").onclick=async()=>{
   $("makeBtn").disabled=true;$("makeBtn").textContent="送出中…";
   const {error}=await cloud.from("orders").insert({period:o.p,name:o.n,contact:o.c,note:o.m,pickup:o.k,items:o.i,total:calc(o.i,o.k).total});
   $("makeBtn").disabled=false;$("makeBtn").textContent="送出訂單";
-  if(error){console.warn(error);toast("送出失敗，請再按一次");return;}
+  if(error){
+    const m=/STOCK:(\w+):(\d+)/.exec(error.message||"");
+    if(m){
+      const it=byId[m[1]],left=+m[2];
+      // 把這項的數量降到剩下的件數
+      let over=itemQty(it)-left;
+      Object.keys(cart).filter(k=>k.split("|")[0]===m[1]).reverse().forEach(k=>{const d=Math.min(over,cart[k]);cart[k]-=d;over-=d;if(!cart[k])delete cart[k];});
+      store.set(storeKey+"_cart",cart);
+      await loadStock();fillSheet();
+      toast(left?`「${it.name}」被訂走了，只剩 ${left} 件，已幫你調整，請再確認一次`:`「${it.name}」已經額滿，已從訂單移除，請再確認一次`);
+      return;
+    }
+    console.warn(error);toast("送出失敗，請再按一次");return;
+  }
+  loadStock();
   $("okBox").textContent="✅ 訂單已送出，團主收到了！要修改的話，回去改完再送一次，會以最新的為準。";
   $("step1").hidden=true;$("step2").hidden=false;$("sheetTitle").textContent="完成";
 };
@@ -176,7 +203,7 @@ document.addEventListener("click",e=>{
 });
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800);}
 
-tabs();render();updateBar();
+tabs();render();updateBar();loadStock();
 })();
 </script>
 </body>

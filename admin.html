@@ -81,6 +81,7 @@ const cloud=db();               // 有設定 Supabase 就是線上模式
 let all=[];                     // 全部訂單 [{id?,n,c,m,k,i,p,paid,t}]
 let orders=[],olds=[];          // 有效訂單 / 被新訂單取代的舊訂單
 let view="buy";
+let caps={};   // { ITEM: 限量件數 }
 const GOTKEY=storeKey+"_got2";let got={};   // { "ITEM|選項": 已買件數 }
 
 // 同一人（名字+聯絡方式）以最新一張為準
@@ -97,6 +98,8 @@ async function load(){
   const [r1,r2]=await Promise.all([
     cloud.from("orders").select("*").eq("period",C.period).order("created_at"),
     cloud.from("purchases").select("item_key,qty").eq("period",C.period)]);
+  const r3=await cloud.from("item_caps").select("item_id,cap").eq("period",C.period);
+  caps={};(r3.data||[]).forEach(r=>{caps[r.item_id]=r.cap;});
   if(r1.error){toast("讀取失敗："+r1.error.message);return;}
   all=r1.data.map(fromRow);
   got={};(r2.data||[]).forEach(r=>{got[r.item_key]=r.qty;});
@@ -161,6 +164,7 @@ function render(){
         `<div class="spec">ITEM ${esc(a.it.id)}${a.it.spec?"・"+esc(a.it.spec):""}</div>`+
         `<div class="bq"><span class="qn">× ${a.qty}</span><span>${a.it.price?money(a.it.price)+" ／ 小計 "+money(a.it.price*a.qty):"價格依現場"}</span></div>`+
         `<div class="spec">訂購：${esc(a.who.join("、"))}</div>`+
+        (caps[a.it.id]!=null?`<div class="spec" style="color:#b45309;font-weight:700">整團限量 ${caps[a.it.id]} 件，已訂 ${agg.filter(x=>x.it.id===a.it.id).reduce((t,x)=>t+x.qty,0)} 件</div>`:"")+
         (a.it.limit&&a.qty>a.it.limit?`<div class="warn">DM 標示每卡限購 ${a.it.limit} 件，這裡共 ${a.qty} 件</div>`:"")+
         (partial?`<div class="more">已買 ${bought} 件，還差 ${a.qty-bought} 件（後來有人加訂）</div>`:"")+
         `<label class="pay got"><input type="checkbox" data-got="${esc(gk)}" data-qty="${a.qty}"${done?" checked":""}>${partial?"剩下的也買到了":"已買到"}</label>`+

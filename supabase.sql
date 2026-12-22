@@ -40,3 +40,9 @@ create table public.purchases (
 );
 alter table public.purchases enable row level security;
 -- 只有 admins 能讀寫（policies 同 orders，用 private.is_admin()）
+
+-- 整團限量：public.item_caps (period, item_id, cap)，所有人可讀，只有團主可改
+-- 新增訂單時由 trigger private.check_order_caps() 檢查，超過就拒絕（錯誤訊息 STOCK:ITEM:剩餘件數）
+-- 客人頁用 public.stock_status(period, name, contact) 取得各限量商品已訂件數（只回傳數字，不含個資）
+-- 設定限量範例：
+-- insert into public.item_caps (period, item_id, cap) values ('2026/12/21 – 2027/02/14', '283928', 3);
