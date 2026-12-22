@@ -84,3 +84,6 @@ pre.out{white-space:pre-wrap;background:#f6f7f9;border-radius:10px;padding:10px;
 header{position:relative}
 .hbtn{position:absolute;right:12px;top:14px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
 header h1{padding-right:120px}
+.top{position:sticky;top:0;z-index:6;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.top .toolbar{position:static}
+@media(max-width:600px){header{padding:10px 14px 8px}header h1{font-size:18px}.hbtn{top:10px}}

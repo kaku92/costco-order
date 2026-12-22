@@ -7,17 +7,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="top">
 <header>
   <h1 id="title"></h1>
   <div class="meta" id="meta"></div>
   <button class="hbtn" id="lookBtn">查詢我的訂單</button>
 </header>
-<div class="notes"><details><summary>訂購須知</summary><ul id="notes"></ul></details></div>
-
 <div class="toolbar">
   <input class="search" id="q" type="search" placeholder="搜尋商品，例如：衛生紙、咖啡、ITEM 編號">
   <div class="tabs" id="tabs"></div>
 </div>
+</div>
+<div class="notes"><details><summary>訂購須知</summary><ul id="notes"></ul></details></div>
 
 <main id="list"></main>
 
@@ -97,7 +98,7 @@ function tabs(){
   const t=[["all","全部"],["mine","已選"],...D.sections.map((s,i)=>[String(i),s])];
   $("tabs").innerHTML=t.map(([k,l])=>`<button class="tab${k===tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
 }
-$("tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;tabs();render();window.scrollTo({top:$("list").offsetTop-110});};
+$("tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;tabs();render();window.scrollTo({top:Math.max(0,$("list").offsetTop-document.querySelector(".top").offsetHeight-8)});};
 
 function qtyOf(id,oi){return cart[id+"|"+oi]||0}
 function itemQty(it){return it.opts.length?it.opts.reduce((s,_,i)=>s+qtyOf(it.id,i),0):qtyOf(it.id,-1)}
