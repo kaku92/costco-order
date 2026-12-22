@@ -10,11 +10,15 @@
 - `items.js`：這期 DM 的商品資料（由 `items.txt` 產生）
 - `img/`：每個商品從 DM 裁下的圖，檔名是 ITEM 編號
 
+## 固定規則（每期換 DM 都要套用）
+- 舒潔 三層抽取式衛生紙：只要 DM 有優惠，整團限量 3 包（Supabase `item_caps` 設 cap = 3）
+
 ## 每期換 DM
 1. 修改 `items.txt`（一行一個商品：`品牌|品名|規格|ITEM|原價|折扣|特價`，`@` 開頭是分區；規格後可加 `;opt=A,B` 選項、`;kg` 秤重、`;limit=1` DM 標示限購）
 2. 執行 `python3 build_data.py items.txt items.js`
 3. 改 `config.js` 的 `period`
-4. 上傳到 GitHub，GitHub Pages 會自動更新
+4. 套用上面的「固定規則」，在 Supabase `item_caps` 設好這期的限量
+5. 上傳到 GitHub，GitHub Pages 會自動更新
 
 ## 用 GitHub Pages 公開
 Repo → Settings → Pages → Source 選 `Deploy from a branch`，Branch 選 `main` / `(root)` → Save。
