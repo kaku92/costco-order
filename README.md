@@ -29,3 +29,7 @@ Repo → Settings → Pages → Source 選 `Deploy from a branch`，Branch 選 `
 - 資料表結構見 `supabase.sql`：客人只能新增訂單；只有 `admins` 名單裡的帳號能在彙整頁看到訂單
 - 新增團主：Authentication → Users 建帳號後，SQL Editor 執行 `supabase.sql` 最後一行
 - 免費方案一週沒有活動會被暫停，到 Supabase 後台按 Restore 即可恢復，資料不會不見
+
+## 防止 Supabase 被暫停
+`.github/workflows/keep-supabase-awake.yml` 每 3 天自動查詢一次資料庫（GitHub Actions）。
+GitHub 會在 repo 連續 60 天沒有任何更新時停用排程，每期換 DM 都會更新，所以通常不會發生；如果被停用，到 Actions → Keep Supabase awake 按 Enable 即可。
