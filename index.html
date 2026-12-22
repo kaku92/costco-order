@@ -10,6 +10,7 @@
 <header>
   <h1 id="title"></h1>
   <div class="meta" id="meta"></div>
+  <button class="hbtn" id="lookBtn">查詢我的訂單</button>
 </header>
 <div class="notes"><details><summary>訂購須知</summary><ul id="notes"></ul></details></div>
 
@@ -40,8 +41,17 @@
       <textarea class="in" id="mm"></textarea>
       <div class="acts"><button class="btn" id="makeBtn">送出訂單</button></div>
     </div>
+    <div id="step3" hidden>
+      <label class="f" for="lkN">名字（跟下單時填的一樣）</label><input class="in" id="lkN">
+      <label class="f" for="lkC">電話 / 聯絡方式（下單時沒填就留空）</label><input class="in" id="lkC" inputmode="tel">
+      <div class="acts"><button class="btn" id="lkGo">查詢</button></div>
+      <div id="lkOut" style="margin-top:14px"></div>
+    </div>
     <div id="step2" hidden>
       <div id="okBox" class="okbox"></div>
+      <div class="lines" id="doneLines"></div>
+      <div class="tot" id="doneTot"></div>
+      <div class="hint">可以截圖這個畫面留存。之後也能按上方「查詢我的訂單」再看一次。</div>
       <div class="acts"><button class="btn ghost" id="backBtn">好</button></div>
     </div>
   </div>
@@ -153,6 +163,17 @@ if(C.pickup.length<2)$("pkWrap").hidden=true;
 if(saved.k!=null&&C.pickup[saved.k])$("pk").value=saved.k;
 $("pk").onchange=()=>{updateBar();fillSheet();};
 
+function summaryHTML(ls,k){
+  const r=calc(ls,k);
+  const lines=r.rows.map(x=>`<div class="ln"><div class="l"><img class="thumb" src="img/${esc(x.it.id)}.jpg" alt="" data-zoom="img/${esc(x.it.id)}.jpg"><div>${esc(itemLabel(x.it,x.opt))}${x.it.kg?'<div class="spec">秤重，金額為估計</div>':""}</div></div><div class="r">${x.it.price?money(x.it.price):"待確認"} × ${x.qty}<br><b>${money(x.sub)}</b></div></div>`).join("");
+  let t=`<span>商品 ${r.count} 件</span><span>${money(r.goods)}</span>`;
+  if(r.fee)t+=`<span>代購費</span><span>${money(r.fee)}</span>`;
+  if(r.ship)t+=`<span>運費（${esc(r.pickup)}）</span><span>${money(r.ship)}</span>`;
+  t+=`<span class="big">應付合計</span><span class="big">${money(r.total)}</span>`;
+  if(r.unknown)t+=`<span style="grid-column:1/-1;font-size:12.5px;color:#6b7280">另有 ${r.unknown} 項價格依現場，未算入</span>`;
+  return {lines,tot:t};
+}
+function showStep(n,title){["step1","step2","step3"].forEach(id=>$(id).hidden=id!==n);$("sheetTitle").textContent=title;}
 function fillSheet(){
   const r=calc(lines(),pkIdx());
   $("lines").innerHTML=r.rows.map(x=>`<div class="ln"><div class="l"><img class="thumb" src="img/${esc(x.it.id)}.jpg" alt="" data-zoom="img/${esc(x.it.id)}.jpg"><div>${esc(itemLabel(x.it,x.opt))}${x.it.kg?'<div class="spec">秤重，金額為估計</div>':""}</div></div><div class="r">${x.it.price?money(x.it.price):"待確認"} × ${x.qty}<br><b>${money(x.sub)}</b></div></div>`).join("");
@@ -164,7 +185,7 @@ function fillSheet(){
   $("tot").innerHTML=t;
 }
 const sheet=$("sheet");
-$("goBtn").onclick=()=>{fillSheet();$("step1").hidden=false;$("step2").hidden=true;$("sheetTitle").textContent="確認訂單";sheet.classList.add("open");};
+$("goBtn").onclick=()=>{fillSheet();showStep("step1","確認訂單");sheet.classList.add("open");};
 sheet.onclick=e=>{if(e.target===sheet||e.target.closest("[data-close]"))sheet.classList.remove("open");};
 $("backBtn").onclick=()=>{sheet.classList.remove("open");};
 
@@ -192,8 +213,27 @@ $("makeBtn").onclick=async()=>{
   }
   loadStock();
   $("okBox").textContent="✅ 訂單已送出，團主收到了！要修改的話，重新選好商品再送一次，會以最新的那張為準。";
+  const sm=summaryHTML(o.i,o.k);$("doneLines").innerHTML=sm.lines;$("doneTot").innerHTML=sm.tot;
   cart={};render();updateBar();$("mm").value="";
-  $("step1").hidden=true;$("step2").hidden=false;$("sheetTitle").textContent="完成";
+  showStep("step2","完成・你的訂單");
+};
+// 查詢我的訂單
+$("lookBtn").onclick=()=>{
+  const me=store.get(storeKey+"_me",{});
+  $("lkN").value=me.n||"";$("lkC").value=me.c||"";$("lkOut").innerHTML="";
+  showStep("step3","查詢我的訂單");sheet.classList.add("open");
+};
+$("lkGo").onclick=async()=>{
+  const n=$("lkN").value.trim();
+  if(!n){$("lkN").focus();toast("請填名字");return;}
+  if(!cloud){toast("系統載入失敗，請重新整理頁面");return;}
+  $("lkOut").innerHTML='<div class="hint">查詢中…</div>';
+  const {data,error}=await cloud.rpc("my_order",{p_period:C.period,p_name:n,p_contact:$("lkC").value.trim()});
+  if(error){$("lkOut").innerHTML='<div class="hint">查詢失敗，請再試一次</div>';return;}
+  if(!data||!data.length){$("lkOut").innerHTML='<div class="okbox fail">查不到這期的訂單。請確認名字和電話跟下單時填的完全一樣（電話沒填就留空）。</div>';return;}
+  const o=data[0],sm=summaryHTML(o.items,o.pickup||0);
+  const t=new Date(o.created_at).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  $("lkOut").innerHTML=`<div class="okbox">${o.paid?"✅ 已付款":"🕒 尚未付款"}・下單時間 ${esc(t)}</div><div class="lines">${sm.lines}</div><div class="tot">${sm.tot}</div>`+(o.note?`<div class="hint">備註：${esc(o.note)}</div>`:"")+`<div class="hint">這是你最新送出的那張訂單。</div>`;
 };
 // 點圖放大
 document.addEventListener("click",e=>{

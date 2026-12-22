@@ -81,3 +81,6 @@ pre.out{white-space:pre-wrap;background:#f6f7f9;border-radius:10px;padding:10px;
 .lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
 .okbox{background:#e8f7ee;color:#11683a;border-radius:10px;padding:12px;font-weight:600;line-height:1.5;margin-bottom:10px}
 .okbox.fail{background:#fdecec;color:#a11}
+header{position:relative}
+.hbtn{position:absolute;right:12px;top:14px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+header h1{padding-right:120px}
