@@ -4,8 +4,8 @@
 - 團主彙整頁：https://kaku92.github.io/costco-order/admin.html
 - Supabase 後台：https://supabase.com/dashboard/project/uivbosweavtdteazvgzw
 
-- `index.html`：給客人的訂購頁（選商品 → 自動算金額 → 產生訂單文字，用 LINE 傳給團主）
-- `admin.html`：團主彙整頁（貼上客人傳的訂單 → 採購清單、每人應付、收款勾選、匯出 CSV）
+- `index.html`：給客人的訂購頁（選商品 → 自動算金額 → 直接送出訂單到 Supabase）
+- `admin.html`：團主彙整頁（登入後看採購清單、每人應付、已買到／已收款、匯出 CSV）
 - `config.js`：團主設定（代購費、取貨方式／運費、收單截止、注意事項）
 - `items.js`：這期 DM 的商品資料（由 `items.txt` 產生）
 - `img/`：每個商品從 DM 裁下的圖，檔名是 ITEM 編號
